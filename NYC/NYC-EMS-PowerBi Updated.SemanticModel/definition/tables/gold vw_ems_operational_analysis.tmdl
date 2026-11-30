@@ -1,0 +1,93 @@
+table 'gold vw_ems_operational_analysis'
+	lineageTag: 8e4724d6-1ac1-4d8f-acef-b1d1f47e01b4
+
+	column Held_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b138d0a3-c573-47a5-839f-51bfda841883
+		summarizeBy: none
+		sourceColumn: Held_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Special_Event_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87b32d91-7573-4d0c-8f1b-16cc8b58be7a
+		summarizeBy: none
+		sourceColumn: Special_Event_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transfer_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67985dab-b9dd-406f-a0ed-28045104b3cd
+		summarizeBy: none
+		sourceColumn: Transfer_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standby_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d19ab8e6-cb62-4d78-80c7-a7c6975f4aa8
+		summarizeBy: none
+		sourceColumn: Standby_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reopen_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e905d32-b455-448a-96a2-5eff054142fe
+		summarizeBy: none
+		sourceColumn: Reopen_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disposition_Code
+		dataType: string
+		lineageTag: 775afca6-99ba-4b21-a8ba-5cffbcaf4fea
+		summarizeBy: none
+		sourceColumn: Disposition_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae7f46a-a49b-4f81-92b0-12e45d42a07b
+		summarizeBy: sum
+		sourceColumn: Total_Incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Responses
+		dataType: int64
+		formatString: 0
+		lineageTag: b1694d16-81c5-4a3e-81a9-c96cc98fb3ea
+		summarizeBy: sum
+		sourceColumn: Valid_Responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average_Response_Minutes
+		dataType: double
+		lineageTag: 5710f558-d018-450f-ab07-101074256eef
+		summarizeBy: sum
+		sourceColumn: Average_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_ems_operational_analysis' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_operational_analysis = Source{[Schema="gold",Item="vw_ems_operational_analysis"]}[Data]
+				in
+				    gold_vw_ems_operational_analysis
+

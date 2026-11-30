@@ -1,0 +1,51 @@
+table 'D4 Hospital Measures'
+	lineageTag: e100c06a-193d-4e17-9e29-572ca1252207
+
+	measure 'Hospital Turnaround Hours' = DIVIDE(SUM('gold FactEMSIncident'[Hospital_Turnaround_Seconds]), 3600, 0)
+		lineageTag: db709c30-8f40-4dfe-8e2a-399518347490
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Transported' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold FactEMSIncident'[Is_Transported] = 1),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		formatString: 0
+		lineageTag: 1aa5ad1b-80f2-442a-bbc6-5e8af340baa1
+
+	measure 'Total Ambulance Hours' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        SUM('gold FactEMSIncident'[Total_Incident_Minutes]),
+			        'gold FactEMSIncident'[Total_Incident_Minutes] >= 0,
+			        'gold FactEMSIncident'[Total_Incident_Minutes] <= 720
+			    ),
+			    60,
+			    0
+			)
+		lineageTag: 23ac9e95-ce01-43a4-83a9-bc28c3e015c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 43a52001-391d-4ab4-b18d-e7bb9010fb49
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D4 Hospital Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 86b46b8a24664f8c86d0aa638203c9d9
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

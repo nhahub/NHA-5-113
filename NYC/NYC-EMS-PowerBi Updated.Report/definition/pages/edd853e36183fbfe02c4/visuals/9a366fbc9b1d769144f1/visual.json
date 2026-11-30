@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9a366fbc9b1d769144f1",
+  "position": {
+    "x": 804.11933198211034,
+    "y": 606.52004221176242,
+    "z": 5000,
+    "height": 831.56367778354752,
+    "width": 856.263589004841,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Borough"
+                }
+              },
+              "queryRef": "gold DimLocation.Borough",
+              "nativeQueryRef": "Borough"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold DimLocation"
+                        }
+                      },
+                      "Property": "Neighborhood"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(gold DimLocation.Neighborhood)",
+              "nativeQueryRef": "First Neighborhood"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Area_Sq_Km"
+                }
+              },
+              "queryRef": "gold DimLocation.Area_Sq_Km",
+              "nativeQueryRef": "Area_Sq_Km",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D3 Response Measures"
+                    }
+                  },
+                  "Property": "Avg Travel Time (Sec)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Avg Travel Time (Sec)",
+              "nativeQueryRef": "Avg Travel Time (Sec)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f8a02b10b4e726c29572",
+        "type": "Exclude",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "g",
+              "Entity": "gold DimLocation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "g"
+                              }
+                            },
+                            "Property": "Area_Sq_Km"
+                          }
+                        },
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "g"
+                              }
+                            },
+                            "Property": "Borough"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "4.12D"
+                            }
+                          },
+                          {
+                            "Literal": {
+                              "Value": "'MANHATTAN'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "5.62D"
+                            }
+                          },
+                          {
+                            "Literal": {
+                              "Value": "'MANHATTAN'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Exclude"
+      },
+      {
+        "name": "cfc838cb60c5c58654b6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimLocation"
+              }
+            },
+            "Property": "Borough"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3262a131d80990dbcacf",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold DimLocation"
+                  }
+                },
+                "Property": "Neighborhood"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3e94c3e39e8328ea4add",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimLocation"
+              }
+            },
+            "Property": "Area_Sq_Km"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8d025054bc8a940e0930",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D3 Response Measures"
+              }
+            },
+            "Property": "Avg Travel Time (Sec)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

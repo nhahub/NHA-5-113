@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a6ee005bdb912328a38d",
+  "position": {
+    "x": 0,
+    "y": 854.15996858227516,
+    "z": 4000,
+    "height": 586.33014792512108,
+    "width": 299.19727713051446,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold vw_ems_overall_kpis"
+                        }
+                      },
+                      "Property": "P90_Response_Minutes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold vw_ems_overall_kpis.P90_Response_Minutes)",
+              "nativeQueryRef": "P90_Response_Minutes",
+              "displayName": "P90_Response_Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

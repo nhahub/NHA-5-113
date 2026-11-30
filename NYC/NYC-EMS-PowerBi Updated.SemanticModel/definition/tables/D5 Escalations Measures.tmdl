@@ -1,0 +1,87 @@
+table 'D5 Escalations Measures'
+	lineageTag: 1329da18-7b30-46f4-950e-9dfd3efc05a3
+
+	measure '% Escalated (Worsened)' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold DimSeverity'[Severity_Shift] = "Escalated (Worsened)"),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: ba9d2311-7671-4eb3-a7c5-813789eea5a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% De-escalated (Improved)' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold DimSeverity'[Severity_Shift] = "De-escalated (Improved)"),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: 3cda88f3-2833-448a-a54f-4038b632a8ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Call Type Changed' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold DimCallType'[Is_CallType_Changed] = "Changed"),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: a8e0e57f-5a69-4a82-b84a-47de9e01fc10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Response Penalty (Escalated High-Sev)' = ```
+			
+			VAR EscalatedMed = 
+			    CALCULATE(
+			        MEDIAN('gold FactEMSIncident'[Incident_Response_Seconds]),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3},
+			        'gold DimSeverity'[Severity_Shift] = "Escalated (Worsened)",
+			        'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			    )
+			VAR CorrectlyTriagedMed = 
+			    CALCULATE(
+			        MEDIAN('gold FactEMSIncident'[Incident_Response_Seconds]),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3},
+			        'gold DimSeverity'[Severity_Shift] = "Unchanged",
+			        'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			    )
+			RETURN
+			EscalatedMed - CorrectlyTriagedMed
+			```
+		lineageTag: 63514176-2b74-45da-8610-5fc82712ba13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Response Time' =
+			
+			CALCULATE(
+			    MEDIAN('gold FactEMSIncident'[Incident_Response_Seconds]),
+			    'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			)
+		lineageTag: 5e365288-d414-484f-85f7-cd9a6ad0cf7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: c029d051-393c-42e9-bf25-fd687c090915
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D5 Escalations Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 54ab17e0a7eb404ea95c40eef80ad6fa
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

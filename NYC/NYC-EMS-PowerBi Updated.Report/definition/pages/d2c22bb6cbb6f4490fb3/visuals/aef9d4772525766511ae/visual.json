@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "aef9d4772525766511ae",
+  "position": {
+    "x": 733.51590522319668,
+    "y": 226.81083911506741,
+    "z": 0,
+    "height": 325.73897106951171,
+    "width": 356.50320722607671,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D2 SLA & Trends"
+                    }
+                  },
+                  "Property": "% Held Calls (High-Sev Non-Transfer)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Held Calls (High-Sev Non-Transfer)",
+              "nativeQueryRef": "% Held Calls (High-Sev Non-Transfer)",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

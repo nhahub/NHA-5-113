@@ -1,0 +1,50 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold FactEMSIncident","gold DimTime","gold DimSeverity","gold DimLocation","gold DimDisposition","gold DimDate","gold DimCallType","gold vw_ems_response_performance","gold vw_ems_overall_kpis","gold vw_ems_operational_analysis","gold vw_ems_geographic_analysis","gold vw_ems_demand_trends","gold vw_ems_call_type_analysis"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'gold FactEMSIncident'
+ref table DateTableTemplate_21f08c18-c5f7-4904-88db-63991bec87f7
+ref table LocalDateTable_aeb7f154-8a8e-4434-8d9e-a7f93528c992
+ref table LocalDateTable_34f3cd9d-b986-4a45-88f7-b0d7c0d2a1c2
+ref table LocalDateTable_fca428a4-92a4-432b-9fc4-12007e71158c
+ref table LocalDateTable_c2081616-0d54-4f17-8e7f-0b11c9b1056b
+ref table LocalDateTable_f4424585-1356-40f2-9c10-e32291ecca99
+ref table LocalDateTable_1bb5e623-0e57-4003-92dc-2b102fcd6f21
+ref table LocalDateTable_5c4a5f1f-7409-4a2d-8581-bc0c84f050de
+ref table 'gold DimTime'
+ref table 'gold DimSeverity'
+ref table 'gold DimLocation'
+ref table 'gold DimDisposition'
+ref table 'gold DimDate'
+ref table LocalDateTable_b7a0fc3c-63b2-4008-a67a-85c5c03b70f8
+ref table 'gold DimCallType'
+ref table 'gold vw_ems_response_performance'
+ref table 'gold vw_ems_overall_kpis'
+ref table 'gold vw_ems_operational_analysis'
+ref table 'gold vw_ems_geographic_analysis'
+ref table 'gold vw_ems_demand_trends'
+ref table LocalDateTable_c393928e-945d-4594-8735-47405d8a3fdf
+ref table 'gold vw_ems_call_type_analysis'
+ref table 'D1 Executive Measures'
+ref table 'D2 SLA & Trends'
+ref table 'D3 Response Measures'
+ref table 'D4 Hospital Measures'
+ref table 'D5 Escalations Measures'
+ref table 'D6 Spatial Measures'
+ref table 'D7 Shift Operations'
+ref table 'D8 Clinical & Protocols'
+ref table 'D9 Ghost Demand'
+
+ref cultureInfo en-US
+

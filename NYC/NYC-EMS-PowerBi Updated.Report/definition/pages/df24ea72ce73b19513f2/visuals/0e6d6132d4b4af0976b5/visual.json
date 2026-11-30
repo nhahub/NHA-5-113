@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0e6d6132d4b4af0976b5",
+  "position": {
+    "x": 757.64471789501238,
+    "y": 658.716585940568,
+    "z": 5000,
+    "height": 784.18641183400962,
+    "width": 615.28472313129987,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold FactEMSIncident"
+                    }
+                  },
+                  "Property": "Response_Time_Bucket"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Response_Time_Bucket",
+              "nativeQueryRef": "Count of Response_Time_Bucket",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Incident_Key"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(gold FactEMSIncident.Incident_Key)",
+              "nativeQueryRef": "Count of Incident_Key"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "gold FactEMSIncident"
+                      }
+                    },
+                    "Property": "Incident_Key"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

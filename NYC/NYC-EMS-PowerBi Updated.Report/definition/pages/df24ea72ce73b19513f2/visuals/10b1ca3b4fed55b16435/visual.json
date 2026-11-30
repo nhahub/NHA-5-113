@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "10b1ca3b4fed55b16435",
+  "position": {
+    "x": 610.45896059693678,
+    "y": 354.69354627569049,
+    "z": 2000,
+    "height": 304.02303966487756,
+    "width": 299.19727713051446,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Travel_Time_Seconds"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(gold FactEMSIncident.Travel_Time_Seconds)",
+              "nativeQueryRef": "Average of Travel_Time_Seconds"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "gold FactEMSIncident"
+                      }
+                    },
+                    "Property": "Travel_Time_Seconds"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

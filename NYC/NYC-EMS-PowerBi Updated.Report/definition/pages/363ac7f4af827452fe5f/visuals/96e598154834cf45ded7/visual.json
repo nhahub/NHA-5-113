@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "96e598154834cf45ded7",
+  "position": {
+    "x": 573.58682725003769,
+    "y": 227.78807015192885,
+    "z": 1000,
+    "height": 307.37667297609676,
+    "width": 263.46571969379721,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D9 Ghost Demand"
+                    }
+                  },
+                  "Property": "% Non-Transport Incidents"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Non-Transport Incidents",
+              "nativeQueryRef": "% Non-Transport Incidents",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D9 Ghost Demand"
+                  }
+                },
+                "Property": "% Non-Transport Incidents"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3efb970807e155401914",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D9 Ghost Demand"
+              }
+            },
+            "Property": "% Non-Transport Incidents"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

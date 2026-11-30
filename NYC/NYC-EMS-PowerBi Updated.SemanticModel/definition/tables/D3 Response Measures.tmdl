@@ -1,0 +1,58 @@
+table 'D3 Response Measures'
+	lineageTag: 60ff2b16-2415-437d-acfb-aeccefdfdeef
+
+	measure 'Avg Turnaround Minutes per Transport' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        AVERAGE('gold FactEMSIncident'[Hospital_Turnaround_Seconds]),
+			        'gold FactEMSIncident'[Is_Transported] = 1,
+			        'gold FactEMSIncident'[Hospital_Turnaround_Seconds] >= 0,
+			        'gold FactEMSIncident'[Hospital_Turnaround_Seconds] <= 43200
+			    ),
+			    60,
+			    0
+			)
+		formatString: 0
+		lineageTag: 14fec22c-438a-49f9-b206-cd6e8ced6c3f
+
+	measure '% Zero-Response' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold FactEMSIncident'[Is_Zero_Response] = TRUE()),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: 44791009-4b44-4698-ab09-739833a4f0e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Travel Time (Sec)' =
+			
+			CALCULATE(
+			    AVERAGE('gold FactEMSIncident'[Travel_Time_Seconds]),
+			    'gold FactEMSIncident'[Valid_Incident_Response] = TRUE(),
+			    'gold FactEMSIncident'[Travel_Time_Seconds] >= 0
+			)
+		lineageTag: 820b35b9-2e08-4375-aa32-8de27f2f704f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: a3edf065-4011-4594-997d-874c091e244d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D3 Response Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 602cb75efc58458d9c588f4097898134
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

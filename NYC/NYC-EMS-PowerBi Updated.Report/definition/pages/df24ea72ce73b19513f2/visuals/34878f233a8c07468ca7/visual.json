@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "34878f233a8c07468ca7",
+  "position": {
+    "x": 0,
+    "y": 354.69354627569049,
+    "z": 0,
+    "height": 304.02303966487756,
+    "width": 304.02303966487756,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Dispatch_Response_Seconds"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(gold FactEMSIncident.Dispatch_Response_Seconds)",
+              "nativeQueryRef": "Average of Dispatch_Response_Seconds"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

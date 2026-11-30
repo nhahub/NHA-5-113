@@ -1,0 +1,94 @@
+table 'gold vw_ems_response_performance'
+	lineageTag: 9ee10729-b2c9-4a92-914c-c4e52f4a7b15
+
+	column Incident_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa547e7-2fac-4d92-8d58-818c34fb2936
+		summarizeBy: sum
+		sourceColumn: Incident_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		lineageTag: 5e5c4cc9-9305-4443-a7b1-57d13e280413
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 805de1a1-b3e9-439f-8bda-2d7ad4613f58
+		summarizeBy: sum
+		sourceColumn: Incident_Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initial_Call_Type
+		dataType: string
+		lineageTag: 8a41ade5-a3a9-49c4-9ec8-bdeedc2b33ef
+		summarizeBy: none
+		sourceColumn: Initial_Call_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Responses
+		dataType: int64
+		formatString: 0
+		lineageTag: 5657303d-7fd0-401f-a09c-fd06c9f93d96
+		summarizeBy: sum
+		sourceColumn: Valid_Responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average_Response_Minutes
+		dataType: double
+		lineageTag: 864c390b-880d-4718-937d-a576324b46dd
+		summarizeBy: sum
+		sourceColumn: Average_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Median_Response_Minutes
+		dataType: double
+		lineageTag: 9f7e5402-af4c-4bcb-8c99-18d667cd8173
+		summarizeBy: sum
+		sourceColumn: Median_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P90_Response_Minutes
+		dataType: double
+		lineageTag: f16236cc-daf8-49d6-91b3-fbdff908500e
+		summarizeBy: sum
+		sourceColumn: P90_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Above_Threshold_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 24cf7185-65b4-4555-a32c-4e082dd15f56
+		summarizeBy: sum
+		sourceColumn: Above_Threshold_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_ems_response_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_response_performance = Source{[Schema="gold",Item="vw_ems_response_performance"]}[Data]
+				in
+				    gold_vw_ems_response_performance
+

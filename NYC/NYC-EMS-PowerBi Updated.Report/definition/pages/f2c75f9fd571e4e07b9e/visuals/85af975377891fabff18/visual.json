@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "85af975377891fabff18",
+  "position": {
+    "x": 1406.7097787668542,
+    "y": 402.95117161932188,
+    "z": 6000,
+    "height": 226.81083911506741,
+    "width": 275.06846445869877,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D2 SLA & Trends"
+                    }
+                  },
+                  "Property": "% Held Calls"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Held Calls",
+              "nativeQueryRef": "% Held Calls",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

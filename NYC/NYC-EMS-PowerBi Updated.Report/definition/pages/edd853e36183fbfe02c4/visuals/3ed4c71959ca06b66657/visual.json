@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3ed4c71959ca06b66657",
+  "position": {
+    "x": 2110.4701921305214,
+    "y": 310.12110755624047,
+    "z": 8000,
+    "height": 301.88780381580932,
+    "width": 450.08727114357026,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Dispatch_Area"
+                }
+              },
+              "queryRef": "gold DimLocation.Dispatch_Area",
+              "nativeQueryRef": "Dispatch_Area"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "607c3666fa499d812f87",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimLocation"
+              }
+            },
+            "Property": "Dispatch_Area"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "daf1ec17fb4c7e2bf547",
+  "position": {
+    "x": 0,
+    "y": 63,
+    "z": 10000,
+    "height": 791,
+    "width": 1494,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "NYC-EMS",
+                    "textStyle": {
+                      "fontSize": "32pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This 10-dashboard analytics suite provides end-to-end visibility into New York City’s emergency medical response system—connecting 911 intake, fleet deployment, hospital offload bottlenecks, and neighborhood-level demand to drive faster, more equitable care.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Protect the 8-Minute Life-Saving SLA:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  },
+                  {
+                    "value": " Pinpoints exact delays across dispatch queues, crew turnout, 8-hour shift handoffs (00:00, 08:00, 16:00), and 911 triage escalations so commanders can intervene where seconds matter most.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Reclaim Lost Ambulance Capacity:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  },
+                  {
+                    "value": " Quantifies fleet hours drained by emergency room wall time, inter-facility transfers, and non-transport calls—highlighting high-density zones suited for telemedicine (TELC) and mobile crisis diversion.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Optimize Spatial & Seasonal Staging:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  },
+                  {
+                    "value": " Uses area-normalized density (Km sq) to separate suburban sprawl from urban high-rise congestion while tracking seasonal clinical surges to guide ALS/paramedic positioning.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif",
+                      "fontSize": "24pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4FC3F7'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F0340'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2B1B7F'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

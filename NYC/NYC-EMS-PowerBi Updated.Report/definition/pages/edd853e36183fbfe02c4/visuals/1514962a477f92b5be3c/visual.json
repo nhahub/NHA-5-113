@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1514962a477f92b5be3c",
+  "position": {
+    "x": 900.00471265872488,
+    "y": 306.43592093205916,
+    "z": 3000,
+    "height": 306.43592093205916,
+    "width": 313.67456473360386,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold DimLocation"
+                        }
+                      },
+                      "Property": "Area_Sq_Km"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold DimLocation.Area_Sq_Km)",
+              "nativeQueryRef": "Sum of Area_Sq_Km"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "74595009105d7481f6d0",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold DimLocation"
+                  }
+                },
+                "Property": "Area_Sq_Km"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

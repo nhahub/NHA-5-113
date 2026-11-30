@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e6e5039f077c6229de85",
+  "position": {
+    "x": 0,
+    "y": 791.42505563555437,
+    "z": 6000,
+    "height": 649.06506087184187,
+    "width": 1165.4216520486973,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Neighborhood"
+                }
+              },
+              "queryRef": "gold DimLocation.Neighborhood",
+              "nativeQueryRef": "Neighborhood"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D6 Spatial Measures"
+                    }
+                  },
+                  "Property": "Total Covered Area (Sq Km)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Total Covered Area (Sq Km)",
+              "nativeQueryRef": "Total Covered Area (Sq Km)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D9 Ghost Demand"
+                    }
+                  },
+                  "Property": "EDP / Non-Transport Calls per Sq Km"
+                }
+              },
+              "queryRef": "gold DimCallType.EDP / Non-Transport Calls per Sq Km",
+              "nativeQueryRef": "EDP / Non-Transport Calls per Sq Km"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D9 Ghost Demand"
+                    }
+                  },
+                  "Property": "Non-Transport Ambulance Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Non-Transport Ambulance Hours",
+              "nativeQueryRef": "Non-Transport Ambulance Hours"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D6 Spatial Measures"
+                  }
+                },
+                "Property": "Total Covered Area (Sq Km)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f0dba4dbe7d90da676b9",
+        "type": "Exclude",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "g",
+              "Entity": "gold DimLocation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "g"
+                              }
+                            },
+                            "Property": "Neighborhood"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'UNKNOWN'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'RICHMOND / STATEN ISLAND'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'QUEENS'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'BROOKLYN'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'BRONX'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Exclude"
+      }
+    ]
+  }
+}

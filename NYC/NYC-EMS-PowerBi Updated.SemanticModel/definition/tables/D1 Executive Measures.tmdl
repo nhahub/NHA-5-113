@@ -1,0 +1,56 @@
+table 'D1 Executive Measures'
+	lineageTag: 75b98b19-1ad4-4c9c-b84c-506b63289995
+
+	measure 'Total Incidents' = COUNTROWS('gold FactEMSIncident')
+		formatString: 0
+		lineageTag: e3578a84-43cb-4086-acc9-7179e1fca216
+
+	measure 'Weekend Volume Share' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold DimDate'[Is_Weekend] = TRUE()),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		formatString: 0
+		lineageTag: 778d5f7c-9709-4165-9469-0d40a96e8aa8
+
+	measure '% Valid_Incident_Response' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: baacafe3-94df-4370-be27-ac45f3560561
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peak-Hour % Held Calls' =
+			
+			MAXX(
+			    VALUES('gold DimTime'[Hour]),
+			    [% Held Calls]
+			)
+		lineageTag: 223aeb77-1077-4619-a3e2-50c79ec42595
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: bdd36a36-bc16-46ab-aa29-720ce05a12a7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D1 Executive Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 6e165f5e72cf428ea39a0fead414666a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

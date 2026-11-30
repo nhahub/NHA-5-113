@@ -1,0 +1,71 @@
+table 'gold DimTime'
+	lineageTag: 130859e1-dfec-4cff-a26d-72b1fa5ed0c6
+
+	column Time_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a733183-4553-42af-a8e4-5b9c79d67659
+		summarizeBy: none
+		sourceColumn: Time_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: cfd5c690-25a9-476c-9250-0a170f1db4c1
+		summarizeBy: none
+		sourceColumn: Full_Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: fa857e20-6ae4-4d27-a526-da0775062324
+		summarizeBy: none
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minute
+		dataType: int64
+		formatString: 0
+		lineageTag: bd019f41-c9d9-40d1-a9b9-ba4ec5dcf8bd
+		summarizeBy: none
+		sourceColumn: Minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Period
+		dataType: string
+		lineageTag: 875826f3-cc1d-4620-9584-705ffd11e2e0
+		summarizeBy: none
+		sourceColumn: Time_Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMS_Tour =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold DimTime'[Hour] >= 0 && 'gold DimTime'[Hour] < 8,  "Tour 1 (00:00–08:00)",
+			    'gold DimTime'[Hour] >= 8 && 'gold DimTime'[Hour] < 16, "Tour 2 (08:00–16:00)",
+			    "Tour 3 (16:00–00:00)"
+			)
+		lineageTag: 1e0cbe56-361d-4f67-bd09-6c5ce5bdfbe6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimTime' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_DimTime = Source{[Schema="gold",Item="DimTime"]}[Data]
+				in
+				    gold_DimTime
+

@@ -1,0 +1,395 @@
+table 'gold FactEMSIncident'
+	lineageTag: 8b1c8898-8ed3-4778-9581-e5dc28256af5
+
+	column Incident_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: bd7eaf07-25d4-4ffe-911e-02bedd22866f
+		summarizeBy: count
+		sourceColumn: Incident_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cc839fa-70ed-4a95-a6cf-22ae32c0cf99
+		summarizeBy: count
+		sourceColumn: Incident_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f8f9100-a0ae-4c95-bcfc-6352e2ce7478
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: bd9ec9c8-fd43-48e0-a0e1-2b4cdedd2785
+		summarizeBy: none
+		sourceColumn: Time_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: f28aa44e-675c-46af-802f-10d228337771
+		summarizeBy: none
+		sourceColumn: Location_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column CallType_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fb9c729-a7ff-4771-954d-d2460056a066
+		summarizeBy: none
+		sourceColumn: CallType_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: df638692-5a67-42e0-88fb-39c1d0b6ad0f
+		summarizeBy: none
+		sourceColumn: Severity_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disposition_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1824e1fe-373b-4b83-a20c-1adf88eb227f
+		summarizeBy: none
+		sourceColumn: Disposition_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dispatch_Response_Seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 0af52177-8ac2-47a0-b4cd-51214309855f
+		summarizeBy: sum
+		sourceColumn: Dispatch_Response_Seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Response_Seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f68e4a4-a939-4e88-b099-dca2cee63785
+		summarizeBy: sum
+		sourceColumn: Incident_Response_Seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Travel_Time_Seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a156dda-fde2-4a13-b4cb-74cc01decc8f
+		summarizeBy: sum
+		sourceColumn: Travel_Time_Seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Dispatch_Response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: beb9623a-96a0-48ed-aa0d-a1385d423abe
+		summarizeBy: none
+		sourceColumn: Valid_Dispatch_Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Incident_Response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5bb33ebb-092d-43d9-8842-38bfe1692157
+		summarizeBy: none
+		sourceColumn: Valid_Incident_Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Zero_Response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 368923d0-fbbf-41e3-8532-2d08f24df235
+		summarizeBy: none
+		sourceColumn: Is_Zero_Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Has_Time_Issue
+		dataType: int64
+		formatString: 0
+		lineageTag: bbf7335e-d6db-4127-80ad-e6d4f07f79e9
+		summarizeBy: sum
+		sourceColumn: Has_Time_Issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Held_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3bccf4ac-a4b7-4ba0-9331-3140421d78e5
+		summarizeBy: none
+		sourceColumn: Held_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reopen_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 54c65965-f858-4ef4-816c-7a26955d20ba
+		summarizeBy: none
+		sourceColumn: Reopen_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Special_Event_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0957d81a-02c5-47c2-b61a-75a410ebf9a2
+		summarizeBy: none
+		sourceColumn: Special_Event_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standby_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aae26f46-42de-446b-a0f2-023f51ea0b99
+		summarizeBy: none
+		sourceColumn: Standby_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transfer_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f12ef21b-3373-4a39-a66c-ed6fc810b22d
+		summarizeBy: none
+		sourceColumn: Transfer_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd817db9-692f-4b0b-b8f3-802033245b2e
+		summarizeBy: none
+		sourceColumn: Incident_DateTime
+
+		variation Variation
+			isDefault
+			relationship: a58765db-3d77-47cc-ba35-84841d34eea6
+			defaultHierarchy: LocalDateTable_aeb7f154-8a8e-4434-8d9e-a7f93528c992.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Assignment_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6c1650fc-30f2-4a23-a972-f8d3b2b3f826
+		summarizeBy: none
+		sourceColumn: First_Assignment_DateTime
+
+		variation Variation
+			isDefault
+			relationship: 5d050f6a-2840-44a8-907c-29934bc3e5e2
+			defaultHierarchy: LocalDateTable_34f3cd9d-b986-4a45-88f7-b0d7c0d2a1c2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Activation_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd36b19b-6a5e-4c0f-8459-ab95c2bf320e
+		summarizeBy: none
+		sourceColumn: First_Activation_DateTime
+
+		variation Variation
+			isDefault
+			relationship: 520641ed-6a85-4e50-b984-2146f7dd6d2c
+			defaultHierarchy: LocalDateTable_fca428a4-92a4-432b-9fc4-12007e71158c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_On_Scene_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 65efb830-9e90-4003-87ab-f45fdae8f37a
+		summarizeBy: none
+		sourceColumn: First_On_Scene_DateTime
+
+		variation Variation
+			isDefault
+			relationship: d3cb296d-fd2a-4e71-b642-8a8d70be23a2
+			defaultHierarchy: LocalDateTable_c2081616-0d54-4f17-8e7f-0b11c9b1056b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_To_Hosp_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6984111c-623f-4af9-8247-51b5746bd543
+		summarizeBy: none
+		sourceColumn: First_To_Hosp_DateTime
+
+		variation Variation
+			isDefault
+			relationship: f5daa9f4-ed38-45f4-ab14-5928a760fba9
+			defaultHierarchy: LocalDateTable_f4424585-1356-40f2-9c10-e32291ecca99.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Hosp_Arrival_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 383a5022-42d3-4bcf-8a35-8c503d5d1458
+		summarizeBy: none
+		sourceColumn: First_Hosp_Arrival_DateTime
+
+		variation Variation
+			isDefault
+			relationship: 1aadc14c-8661-4e27-9152-66b503934899
+			defaultHierarchy: LocalDateTable_1bb5e623-0e57-4003-92dc-2b102fcd6f21.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Close_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d71c6885-ae5b-41d3-b3d1-df0aee00f401
+		summarizeBy: none
+		sourceColumn: Incident_Close_DateTime
+
+		variation Variation
+			isDefault
+			relationship: 7f4c9aef-9261-4f04-8f60-665b2f125ed0
+			defaultHierarchy: LocalDateTable_5c4a5f1f-7409-4a2d-8581-bc0c84f050de.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Turnout_Time_Seconds =
+			
+			IF(
+			    NOT ISBLANK('gold FactEMSIncident'[First_Assignment_DateTime]) && NOT ISBLANK('gold FactEMSIncident'[First_Activation_DateTime]),
+			    DATEDIFF('gold FactEMSIncident'[First_Assignment_DateTime], 'gold FactEMSIncident'[First_Activation_DateTime], SECOND)
+			)
+		formatString: 0
+		lineageTag: fce3b21e-9d33-4adb-93d2-8107f397da5c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column On_Scene_Time_Seconds =
+			
+			IF(
+			    NOT ISBLANK('gold FactEMSIncident'[First_On_Scene_DateTime]) && NOT ISBLANK('gold FactEMSIncident'[First_To_Hosp_DateTime]),
+			    DATEDIFF('gold FactEMSIncident'[First_On_Scene_DateTime], 'gold FactEMSIncident'[First_To_Hosp_DateTime], SECOND)
+			)
+		formatString: 0
+		lineageTag: 612ba5f3-ddda-465f-acf7-a643d53150ef
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hospital_Transport_Seconds =
+			
+			IF(
+			    NOT ISBLANK('gold FactEMSIncident'[First_To_Hosp_DateTime]) && NOT ISBLANK('gold FactEMSIncident'[First_Hosp_Arrival_DateTime]),
+			    DATEDIFF('gold FactEMSIncident'[First_To_Hosp_DateTime], 'gold FactEMSIncident'[First_Hosp_Arrival_DateTime], SECOND)
+			)
+		formatString: 0
+		lineageTag: d2fbec75-f6b5-42a0-9ca4-ce69670cce1a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hospital_Turnaround_Seconds =
+			
+			IF(
+			    NOT ISBLANK('gold FactEMSIncident'[First_Hosp_Arrival_DateTime]) && NOT ISBLANK('gold FactEMSIncident'[Incident_Close_DateTime]),
+			    DATEDIFF('gold FactEMSIncident'[First_Hosp_Arrival_DateTime], 'gold FactEMSIncident'[Incident_Close_DateTime], SECOND)
+			)
+		formatString: 0
+		lineageTag: 92f24424-1d7f-487d-9e88-1869d0d6763c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Incident_Minutes =
+			
+			IF(
+			    NOT ISBLANK('gold FactEMSIncident'[Incident_DateTime]) && NOT ISBLANK('gold FactEMSIncident'[Incident_Close_DateTime]),
+			    DATEDIFF('gold FactEMSIncident'[Incident_DateTime], 'gold FactEMSIncident'[Incident_Close_DateTime], MINUTE)
+			)
+		formatString: 0
+		lineageTag: 537ec3bf-4057-4493-b342-82d4dbb3f734
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Response_Time_Bucket =
+			
+			VAR Secs = 'gold FactEMSIncident'[Incident_Response_Seconds]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(Secs) || 'gold FactEMSIncident'[Valid_Incident_Response] = FALSE(), "Invalid / Missing",
+			    Secs < 300,  "< 5 min",
+			    Secs < 480,  "5–8 min",
+			    Secs < 600,  "8–10 min",
+			    Secs < 900,  "10–15 min",
+			    "15+ min"
+			)
+		lineageTag: f76c42f6-fcf2-4f0e-9f78-b035e9bc9859
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Met_8Min_SLA =
+			
+			IF(
+			    'gold FactEMSIncident'[Valid_Incident_Response] = TRUE() && 'gold FactEMSIncident'[Incident_Response_Seconds] <= 480,
+			    1, 0
+			)
+		formatString: 0
+		lineageTag: f1909c4c-4c86-479a-be8f-23c7e0db32bf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Transported = IF(NOT ISBLANK('gold FactEMSIncident'[First_Hosp_Arrival_DateTime]), 1, 0)
+		formatString: 0
+		lineageTag: ccfe8080-c591-4786-bffb-a716437e4838
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transport_Status =
+			
+			IF('gold FactEMSIncident'[Is_Transported] = 1, "Transported", "Non-Transported")
+		lineageTag: 7bf024a7-6a8d-4e28-854a-48be57dd8cac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold FactEMSIncident' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_FactEMSIncident = Source{[Schema="gold",Item="FactEMSIncident"]}[Data]
+				in
+				    gold_FactEMSIncident
+

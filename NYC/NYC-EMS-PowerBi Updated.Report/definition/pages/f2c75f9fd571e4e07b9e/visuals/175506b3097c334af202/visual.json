@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "175506b3097c334af202",
+  "position": {
+    "x": 1983.3884016232489,
+    "y": 395.71252781777719,
+    "z": 11000,
+    "height": 221.98507658070426,
+    "width": 275.06846445869877,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimDate"
+                    }
+                  },
+                  "Property": "Is_Weekend"
+                }
+              },
+              "queryRef": "gold DimDate.Is_Weekend",
+              "nativeQueryRef": "Is_Weekend"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

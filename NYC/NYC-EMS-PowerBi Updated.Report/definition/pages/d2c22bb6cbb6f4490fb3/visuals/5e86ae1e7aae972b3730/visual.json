@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5e86ae1e7aae972b3730",
+  "position": {
+    "x": 1090.6223327660689,
+    "y": 226.81083911506741,
+    "z": 2000,
+    "height": 325.73897106951171,
+    "width": 356.50320722607671,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D2 SLA & Trends"
+                    }
+                  },
+                  "Property": "90th Percentile Response Time"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.90th Percentile Response Time",
+              "nativeQueryRef": "90th Percentile Response Time"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

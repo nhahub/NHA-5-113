@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3fb247449cd5248cb28d",
+  "position": {
+    "x": 477.5316169450075,
+    "y": 249.74354679307862,
+    "z": 8000,
+    "height": 205.83259351077908,
+    "width": 801.37489740196656,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimCallType"
+                    }
+                  },
+                  "Property": "Final_Call_Type_Description"
+                }
+              },
+              "queryRef": "gold DimCallType.Final_Call_Type_Description",
+              "nativeQueryRef": "Final_Call_Type_Description"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27654e7212f0fb4ddae9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimCallType"
+              }
+            },
+            "Property": "Final_Call_Type_Description"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cba7daad2f7e66421ba0",
+  "position": {
+    "x": 448.79591569577167,
+    "y": 402.95117161932188,
+    "z": 2000,
+    "height": 226.81083911506741,
+    "width": 253.35253305406465,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D7 Shift Operations"
+                    }
+                  },
+                  "Property": "Tour 2 Volume"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Tour 2 Volume",
+              "nativeQueryRef": "Tour 2 Volume",
+              "format": "G"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

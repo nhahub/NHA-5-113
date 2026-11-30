@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c67bede77b07fea8c680",
+  "position": {
+    "x": 299.1433692356656,
+    "y": 307.37667297609676,
+    "z": 1000,
+    "height": 300,
+    "width": 300,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D6 Spatial Measures"
+                    }
+                  },
+                  "Property": "Ambulance Hours per Sq Km"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Ambulance Hours per Sq Km",
+              "nativeQueryRef": "Ambulance Hours per Sq Km"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c9d0fdaca907827c4a84",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D6 Spatial Measures"
+              }
+            },
+            "Property": "Ambulance Hours per Sq Km"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

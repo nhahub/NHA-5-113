@@ -1,0 +1,89 @@
+table 'D6 Spatial Measures'
+	lineageTag: 309fead2-b3a9-4156-9c2e-8ed5e15cf3a8
+
+	measure 'High-Severity Incidents per Sq Km' = ```
+			
+			VAR HighSevIncidents = 
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3}
+			    )
+			VAR TotalAreaKm = 
+			    SUMX(
+			        VALUES('gold DimLocation'[ZIP_Code]),
+			        CALCULATE(AVERAGE('gold DimLocation'[Area_Sq_Km]))
+			    )
+			RETURN
+			DIVIDE(HighSevIncidents, TotalAreaKm, 0)
+			```
+		lineageTag: eada1479-4145-4dc1-abb1-6afa8e1ddca4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ambulance Hours per Sq Km' = ```
+			
+			VAR TotalAmbulanceHours = 
+			    DIVIDE(
+			        CALCULATE(
+			            SUM('gold FactEMSIncident'[Total_Incident_Minutes]),
+			            'gold FactEMSIncident'[Total_Incident_Minutes] >= 0,
+			            'gold FactEMSIncident'[Total_Incident_Minutes] <= 720 -- excludes unclosed ticket anomalies > 12 hrs
+			        ),
+			        60,
+			        0
+			    )
+			VAR TotalAreaKm = 
+			    SUMX(
+			        VALUES('gold DimLocation'[ZIP_Code]),
+			        CALCULATE(AVERAGE('gold DimLocation'[Area_Sq_Km]))
+			    )
+			RETURN
+			DIVIDE(TotalAmbulanceHours, TotalAreaKm, 0)
+			```
+		lineageTag: 8710d76c-901d-40fe-8428-b1ef9fdf84ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Incidents_per_Sq_Km = ```
+			
+			VAR TotalIncidents = COUNTROWS('gold FactEMSIncident')
+			VAR TotalAreaKm = 
+			    SUMX(
+			        VALUES('gold DimLocation'[ZIP_Code]),
+			        CALCULATE(AVERAGE('gold DimLocation'[Area_Sq_Km]))
+			    )
+			RETURN
+			DIVIDE(TotalIncidents, TotalAreaKm, 0)
+			```
+		lineageTag: 510bbc9e-fd69-4159-98ab-73df8b0ebeca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Covered Area (Sq Km)' =
+			
+			SUMX(
+			    VALUES('gold DimLocation'[ZIP_Code]),
+			    CALCULATE(AVERAGE('gold DimLocation'[Area_Sq_Km]))
+			)
+		lineageTag: b3858b53-0657-4606-a997-0e185fd36204
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 5719628c-d47c-4ea4-a7dc-50370891f256
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D6 Spatial Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = cea7040d4d5b493a9946ff2ce6c243fb
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

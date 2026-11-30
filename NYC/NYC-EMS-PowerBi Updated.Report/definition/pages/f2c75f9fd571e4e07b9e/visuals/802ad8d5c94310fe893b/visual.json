@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "802ad8d5c94310fe893b",
+  "position": {
+    "x": 1619.0433302788322,
+    "y": 627.34912946720772,
+    "z": 9000,
+    "height": 813.14098704018841,
+    "width": 941.02369420081152,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimTime"
+                    }
+                  },
+                  "Property": "EMS_Tour"
+                }
+              },
+              "queryRef": "gold DimTime.EMS_Tour",
+              "nativeQueryRef": "EMS_Tour",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Total_Incident_Minutes"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(gold FactEMSIncident.Total_Incident_Minutes)",
+              "nativeQueryRef": "Average of Total_Incident_Minutes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "gold FactEMSIncident"
+                      }
+                    },
+                    "Property": "Total_Incident_Minutes"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

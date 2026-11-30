@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8ce98f9aa05b4927efaa",
+  "position": {
+    "x": 0,
+    "y": 359.51930881005364,
+    "z": 0,
+    "height": 309.45202251603615,
+    "width": 300.40371776410524,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D4 Hospital Measures"
+                    }
+                  },
+                  "Property": "Hospital Turnaround Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Hospital Turnaround Hours",
+              "nativeQueryRef": "Hospital Turnaround Hours"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

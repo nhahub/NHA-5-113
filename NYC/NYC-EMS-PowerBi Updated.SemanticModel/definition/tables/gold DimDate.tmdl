@@ -1,0 +1,101 @@
+table 'gold DimDate'
+	lineageTag: 4a12b6bd-2883-4167-b43f-fc52081a77c2
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bab9efd-81bf-45f0-8e27-4e3599f22a5e
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5ae8f414-758e-4162-b9d9-6c3585ba8450
+		summarizeBy: none
+		sourceColumn: Full_Date
+
+		variation Variation
+			isDefault
+			relationship: f363823a-e38d-4c0d-a324-80d091abb844
+			defaultHierarchy: LocalDateTable_b7a0fc3c-63b2-4008-a67a-85c5c03b70f8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 35d23c2f-b243-4f80-ae6f-147539a30ecc
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: ccda46e4-5054-4e89-830e-443b51e9b55a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column Month_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: 400dbb38-5dcf-4091-80e8-2c0571eada4b
+		summarizeBy: sum
+		sourceColumn: Month_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: 658291f3-d892-4ce7-9e39-c337f60c0b1f
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cc9f0b3-da04-4ed3-b1fb-d98a7f660d96
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Name
+		dataType: string
+		lineageTag: 446c21d4-ca9c-4be2-8c79-042fc8d8af01
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1621b86b-cce4-42c7-bd94-a8217d625431
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimDate' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_DimDate = Source{[Schema="gold",Item="DimDate"]}[Data]
+				in
+				    gold_DimDate
+

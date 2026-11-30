@@ -1,0 +1,64 @@
+table 'D7 Shift Operations'
+	lineageTag: c79a2562-5707-4706-b8c2-940d372cef23
+
+	measure 'Tour 1 SLA' =
+			
+			CALCULATE([% Met_8Min_SLA], 'gold DimTime'[Hour] >= 0 && 'gold DimTime'[Hour] < 8)
+		lineageTag: 758303ec-390b-409a-ab6a-d34b31fe0a64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tour 1 Volume' =
+			
+			CALCULATE([Total Incidents], 'gold DimTime'[Hour] >= 0 && 'gold DimTime'[Hour] < 8)
+		formatString: 0
+		lineageTag: 4f372c2f-aa93-4681-a8eb-0f23036188b8
+
+	measure 'Tour 2 SLA' =
+			
+			CALCULATE([% Met_8Min_SLA], 'gold DimTime'[Hour] >= 8 && 'gold DimTime'[Hour] < 16)
+		lineageTag: 980cae85-0fe5-4b76-bcae-a825520cc307
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tour 2 Volume' =
+			
+			CALCULATE([Total Incidents], 'gold DimTime'[Hour] >= 8 && 'gold DimTime'[Hour] < 16)
+		formatString: 0
+		lineageTag: 8ce191d6-6671-4d82-b8cb-33439a3357cf
+
+	measure 'Tour 3 SLA' =
+			
+			CALCULATE([% Met_8Min_SLA], 'gold DimTime'[Hour] >= 16 && 'gold DimTime'[Hour] <= 23)
+		lineageTag: b6464678-affd-4c27-9b7e-25252ed35197
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tour 3 Volume' =
+			
+			CALCULATE([Total Incidents], 'gold DimTime'[Hour] >= 16 && 'gold DimTime'[Hour] <= 23)
+		formatString: 0
+		lineageTag: 8202df5c-5a44-4942-967d-8ef71a94482c
+
+	measure AVG_incedents_weekends = CALCULATE( AVERAGE('gold FactEMSIncident'[Incident_Key]) , 'gold DimDate'[Is_Weekend] = True)
+		lineageTag: 3896ee68-740a-47b8-83c4-694e61d4a398
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 4bd2a68a-d537-4c27-8bb0-71eecbf21d6d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D7 Shift Operations' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ad7c9a1a38e746dcab41dd72c732b92b
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

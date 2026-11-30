@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e5df1abc175b96a3a63c",
+  "position": {
+    "x": 1558.8388415216336,
+    "y": 373.2431028995461,
+    "z": 9001,
+    "height": 348.54319167825258,
+    "width": 1001.7186217524583,
+    "tabOrder": 9001
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimSeverity"
+                    }
+                  },
+                  "Property": "Severity_Shift"
+                }
+              },
+              "queryRef": "gold DimSeverity.Severity_Shift",
+              "nativeQueryRef": "Severity_Shift",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimSeverity"
+                    }
+                  },
+                  "Property": "Final_Severity_Level"
+                }
+              },
+              "queryRef": "gold DimSeverity.Final_Severity_Level",
+              "nativeQueryRef": "Final_Severity_Level"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D5 Escalations Measures"
+                    }
+                  },
+                  "Property": "Median Response Time"
+                }
+              },
+              "queryRef": "D5.Median Response Time",
+              "nativeQueryRef": "Median Response Time"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D5 Escalations Measures"
+                  }
+                },
+                "Property": "Median Response Time"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5018f3dcc6a3c6257338",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D5 Escalations Measures"
+              }
+            },
+            "Property": "Median Response Time"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0cf5d42978bcda0ab4ed",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimSeverity"
+              }
+            },
+            "Property": "Severity_Shift"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d136534f14cc1c3a4c78",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimSeverity"
+              }
+            },
+            "Property": "Final_Severity_Level"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "g",
+              "Entity": "gold DimSeverity",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 3,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "g"
+                        }
+                      },
+                      "Property": "Final_Severity_Level"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "4L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

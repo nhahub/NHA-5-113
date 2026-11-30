@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "36c8366c96ef70053d35",
+  "position": {
+    "x": 0,
+    "y": 535.65964131430815,
+    "z": 8000,
+    "height": 255.76541432124623,
+    "width": 431.90574682550067,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimTime"
+                    }
+                  },
+                  "Property": "EMS_Tour"
+                }
+              },
+              "queryRef": "gold DimTime.EMS_Tour",
+              "nativeQueryRef": "EMS_Tour"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6bf65f97edf9a5cf5683",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimTime"
+              }
+            },
+            "Property": "EMS_Tour"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

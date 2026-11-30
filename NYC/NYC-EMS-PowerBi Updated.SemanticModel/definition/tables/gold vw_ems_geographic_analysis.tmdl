@@ -1,0 +1,74 @@
+table 'gold vw_ems_geographic_analysis'
+	lineageTag: eb23547e-1ea6-4e33-b9a4-bb2b187f018e
+
+	column Borough
+		dataType: string
+		lineageTag: b85a0928-1c86-4781-8aeb-3fd4fe7b2e78
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dispatch_Area
+		dataType: string
+		lineageTag: 1e35a0f1-b14f-4021-a1b0-11d9b0b2276b
+		summarizeBy: none
+		sourceColumn: Dispatch_Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP_Code
+		dataType: string
+		lineageTag: 6a2d0ed0-cdcf-4cb2-a307-75dcdd421621
+		summarizeBy: none
+		sourceColumn: ZIP_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 04503cd7-e1b9-48bf-a208-2a7099cfa041
+		summarizeBy: sum
+		sourceColumn: Total_Incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Responses
+		dataType: int64
+		formatString: 0
+		lineageTag: e7694c06-0996-4dd4-abb4-58985ebd541e
+		summarizeBy: sum
+		sourceColumn: Valid_Responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average_Response_Minutes
+		dataType: double
+		lineageTag: 665b8d82-d79a-4d72-ae88-c7d258b4e453
+		summarizeBy: sum
+		sourceColumn: Average_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P90_Response_Minutes
+		dataType: double
+		lineageTag: dbe2fca1-723d-44a1-9854-5008aa7c81dc
+		summarizeBy: sum
+		sourceColumn: P90_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_ems_geographic_analysis' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_geographic_analysis = Source{[Schema="gold",Item="vw_ems_geographic_analysis"]}[Data]
+				in
+				    gold_vw_ems_geographic_analysis
+

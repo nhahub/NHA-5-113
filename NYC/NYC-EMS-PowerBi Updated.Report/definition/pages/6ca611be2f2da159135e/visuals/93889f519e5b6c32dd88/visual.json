@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "93889f519e5b6c32dd88",
+  "position": {
+    "x": 883.70793480627822,
+    "y": 373.2431028995461,
+    "z": 3000,
+    "height": 348.54319167825258,
+    "width": 389.70971038040841,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D5 Escalations Measures"
+                    }
+                  },
+                  "Property": "Median Response Penalty (Escalated High-Sev)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Median Response Penalty (Escalated High-Sev)",
+              "nativeQueryRef": "Median Response Penalty (Escalated High-Sev)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1e4087a0e18ba1277498",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D5 Escalations Measures"
+              }
+            },
+            "Property": "Median Response Penalty (Escalated High-Sev)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

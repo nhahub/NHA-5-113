@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b63feb4dd7943050e963",
+  "position": {
+    "x": 0,
+    "y": 250.93965178688308,
+    "z": 3000,
+    "height": 154.42440109962035,
+    "width": 477.75049090195051,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D8 Clinical & Protocols"
+                    }
+                  },
+                  "Property": "Median On-Scene Time (Trauma)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Median On-Scene Time (Trauma)",
+              "nativeQueryRef": "Median On-Scene Time (Trauma)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D8 Clinical & Protocols"
+                  }
+                },
+                "Property": "Median On-Scene Time (Trauma)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

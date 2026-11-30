@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "34a5c0074a3b67941630",
+  "position": {
+    "x": 0,
+    "y": 668.36811100929435,
+    "z": 4000,
+    "height": 772.12200549810177,
+    "width": 1083.383688964524,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimTime"
+                    }
+                  },
+                  "Property": "Hour"
+                }
+              },
+              "queryRef": "gold DimTime.Hour",
+              "nativeQueryRef": "Hour",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D4 Hospital Measures"
+                    }
+                  },
+                  "Property": "Hospital Turnaround Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Hospital Turnaround Hours",
+              "nativeQueryRef": "Hospital Turnaround Hours"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D2 SLA & Trends"
+                    }
+                  },
+                  "Property": "% Held Calls"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Held Calls",
+              "nativeQueryRef": "% Held Calls"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D4 Hospital Measures"
+                  }
+                },
+                "Property": "Hospital Turnaround Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

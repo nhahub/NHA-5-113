@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c7e252ac253184e30abf",
+  "position": {
+    "x": 1165.4216520486973,
+    "y": 791.42505563555437,
+    "z": 4000,
+    "height": 649.06506087184187,
+    "width": 1394.6453724309463,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold FactEMSIncident"
+                    }
+                  },
+                  "Property": "Transport_Status"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Transport_Status",
+              "nativeQueryRef": "Transport_Status",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D4 Hospital Measures"
+                    }
+                  },
+                  "Property": "Total Ambulance Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Total Ambulance Hours",
+              "nativeQueryRef": "Total Ambulance Hours"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D4 Hospital Measures"
+                  }
+                },
+                "Property": "Total Ambulance Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Category, percent of total'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

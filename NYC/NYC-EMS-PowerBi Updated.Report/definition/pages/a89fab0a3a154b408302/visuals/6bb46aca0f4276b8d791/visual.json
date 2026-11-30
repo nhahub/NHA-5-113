@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6bb46aca0f4276b8d791",
+  "position": {
+    "x": 1775.8806126456341,
+    "y": 668.36811100929435,
+    "z": 6000,
+    "height": 772.12200549810177,
+    "width": 784.18641183400962,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Dispatch_Area"
+                }
+              },
+              "queryRef": "gold DimLocation.Dispatch_Area",
+              "nativeQueryRef": "Dispatch_Area",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D4 Hospital Measures"
+                    }
+                  },
+                  "Property": "Hospital Turnaround Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Hospital Turnaround Hours",
+              "nativeQueryRef": "Hospital Turnaround Hours"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D4 Hospital Measures"
+                  }
+                },
+                "Property": "Hospital Turnaround Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "eaa3620425d88102469f",
+        "type": "VisualTopN",
+        "filter": {
+          "Version": 2,
+          "From": [],
+          "Where": [
+            {
+              "Condition": {
+                "VisualTopN": {
+                  "ItemCount": 15
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

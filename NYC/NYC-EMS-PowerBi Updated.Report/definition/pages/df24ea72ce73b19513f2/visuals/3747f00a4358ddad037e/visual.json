@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3747f00a4358ddad037e",
+  "position": {
+    "x": 0,
+    "y": 658.716585940568,
+    "z": 4000,
+    "height": 781.77353056682807,
+    "width": 757.64471789501238,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimLocation"
+                    }
+                  },
+                  "Property": "Dispatch_Area"
+                }
+              },
+              "queryRef": "gold DimLocation.Dispatch_Area",
+              "nativeQueryRef": "Dispatch_Area",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D3 Response Measures"
+                    }
+                  },
+                  "Property": "Avg Turnaround Minutes per Transport"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Avg Turnaround Minutes per Transport",
+              "nativeQueryRef": "Avg Turnaround Minutes per Transport"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Dispatch_Response_Seconds"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(gold FactEMSIncident.Dispatch_Response_Seconds)",
+              "nativeQueryRef": "Average of Dispatch_Response_Seconds"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Travel_Time_Seconds"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(gold FactEMSIncident.Travel_Time_Seconds)",
+              "nativeQueryRef": "Average of Travel_Time_Seconds"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D3 Response Measures"
+                  }
+                },
+                "Property": "Avg Turnaround Minutes per Transport"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

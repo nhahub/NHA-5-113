@@ -1,0 +1,98 @@
+table 'gold vw_ems_call_type_analysis'
+	lineageTag: 950650f4-b63f-464f-80ad-6368065dca7c
+
+	measure 'Incidents per Sq Km' = ```
+			
+			VAR TotalIncidents = COUNTROWS('gold FactEMSIncident')
+			VAR TotalArea = 
+			    SUMX(
+			        VALUES('gold DimLocation'[ZIP_Code]),
+			        CALCULATE(AVERAGE('gold DimLocation'[Area_Sq_Km]))
+			    )
+			RETURN
+			DIVIDE(TotalIncidents, TotalArea, 0)
+			```
+		lineageTag: 9705c2b7-6357-41f3-92db-e2283147cdcf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Initial_Call_Type
+		dataType: string
+		lineageTag: 4eb34474-3cef-4f5a-83f1-fc3024d2c0b0
+		summarizeBy: none
+		sourceColumn: Initial_Call_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Final_Call_Type
+		dataType: string
+		lineageTag: b752545b-865d-45d0-9393-a1c91bcff379
+		summarizeBy: none
+		sourceColumn: Final_Call_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initial_Severity_Level
+		dataType: int64
+		formatString: 0
+		lineageTag: 73e75509-7305-4979-9c3c-32ec26117035
+		summarizeBy: sum
+		sourceColumn: Initial_Severity_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Final_Severity_Level
+		dataType: int64
+		formatString: 0
+		lineageTag: 75f40478-525c-4ab0-9ae1-bfff36a73ee5
+		summarizeBy: sum
+		sourceColumn: Final_Severity_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 39e708cf-daf8-465d-867b-5dec661a23a0
+		summarizeBy: sum
+		sourceColumn: Total_Incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity_Changed_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: dbb35a43-f2ac-41ed-ad56-0e86a5b8be79
+		summarizeBy: sum
+		sourceColumn: Severity_Changed_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Responses
+		dataType: int64
+		formatString: 0
+		lineageTag: 10fa476f-9d59-47f5-9548-c364b62be0c5
+		summarizeBy: sum
+		sourceColumn: Valid_Responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average_Response_Minutes
+		dataType: double
+		lineageTag: 8d444462-7a50-4ddd-bb04-5f9f972337e4
+		summarizeBy: sum
+		sourceColumn: Average_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_ems_call_type_analysis' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_call_type_analysis = Source{[Schema="gold",Item="vw_ems_call_type_analysis"]}[Data]
+				in
+				    gold_vw_ems_call_type_analysis
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6009067f7537408a236f",
+  "position": {
+    "x": 1278.8270716062311,
+    "y": 719.03861762010729,
+    "z": 0,
+    "height": 723.86438015447038,
+    "width": 1281.2399528734127,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "ribbonChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimDate"
+                    }
+                  },
+                  "Property": "Month_Name"
+                }
+              },
+              "queryRef": "gold DimDate.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimCallType"
+                    }
+                  },
+                  "Property": "Final_Call_Type_Description"
+                }
+              },
+              "queryRef": "gold DimCallType.Final_Call_Type_Description",
+              "nativeQueryRef": "Final_Call_Type_Description"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold FactEMSIncident"
+                        }
+                      },
+                      "Property": "Incident_Key"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(gold FactEMSIncident.Incident_Key)",
+              "nativeQueryRef": "Count of Incident_Key"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

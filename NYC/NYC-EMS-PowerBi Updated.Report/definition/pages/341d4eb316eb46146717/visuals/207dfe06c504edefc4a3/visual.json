@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "207dfe06c504edefc4a3",
+  "position": {
+    "x": 0,
+    "y": 554.96269145176063,
+    "z": 2000,
+    "height": 161.66304490116505,
+    "width": 477.75049090195051,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D8 Clinical & Protocols"
+                    }
+                  },
+                  "Property": "Top Clinical Call Type"
+                }
+              },
+              "queryRef": "gold DimCallType.Top Clinical Call Type",
+              "nativeQueryRef": "Top Clinical Call Type"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

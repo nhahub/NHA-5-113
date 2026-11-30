@@ -1,0 +1,432 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 2918.0290513979162,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 241.02396239336292
+          },
+          "nodeIndex": "gold DimCallType",
+          "nodeLineageTag": "929025a5-7dc5-46ff-9f7a-428b0ffe41a8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.4235986206395,
+            "y": 1.963503014745811
+          },
+          "nodeIndex": "gold DimDate",
+          "nodeLineageTag": "4a12b6bd-2883-4167-b43f-fc52081a77c2",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 250.19449684358568,
+            "y": 0
+          },
+          "nodeIndex": "gold DimDisposition",
+          "nodeLineageTag": "9edce476-1a55-40c4-b524-61af1130a062",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 402.49883690071414,
+            "y": 609.41784544666245
+          },
+          "nodeIndex": "gold DimLocation",
+          "nodeLineageTag": "87bb6c82-b07a-4da3-9c78-cb3674919e5b",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.052436651351229,
+            "y": 581.46615679368551
+          },
+          "nodeIndex": "gold DimSeverity",
+          "nodeLineageTag": "bd2c38dd-9bbe-4294-b62b-b9df0ecc51c9",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 686.68054972632513,
+            "y": 407.93111324499995
+          },
+          "nodeIndex": "gold DimTime",
+          "nodeLineageTag": "130859e1-dfec-4cff-a26d-72b1fa5ed0c6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.2423365912083,
+            "y": 259.18112591375569
+          },
+          "nodeIndex": "gold FactEMSIncident",
+          "nodeLineageTag": "8b1c8898-8ed3-4778-9581-e5dc28256af5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1760.8515758466851,
+            "y": 65.624353856357175
+          },
+          "nodeIndex": "gold vw_ems_call_type_analysis",
+          "nodeLineageTag": "950650f4-b63f-464f-80ad-6368065dca7c",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1971.3614388101521,
+            "y": 77.445212815138945
+          },
+          "nodeIndex": "gold vw_ems_demand_trends",
+          "nodeLineageTag": "b7a05aea-2861-48c2-8399-e343e33cde14",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1822.3654962705816,
+            "y": 615.88995215096134
+          },
+          "nodeIndex": "gold vw_ems_geographic_analysis",
+          "nodeLineageTag": "eb23547e-1ea6-4e33-b9a4-bb2b187f018e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1772.6805497263251,
+            "y": 329.70892272333128
+          },
+          "nodeIndex": "gold vw_ems_operational_analysis",
+          "nodeLineageTag": "8e4724d6-1ac1-4d8f-acef-b1d1f47e01b4",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2056.6805497263249,
+            "y": 329.70892272333128
+          },
+          "nodeIndex": "gold vw_ems_overall_kpis",
+          "nodeLineageTag": "3d486f29-daa4-4294-8d55-aa5f137290c8",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2340.6805497263249,
+            "y": 329.70892272333128
+          },
+          "nodeIndex": "gold vw_ems_response_performance",
+          "nodeLineageTag": "9ee10729-b2c9-4a92-914c-c4e52f4a7b15",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2574.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D1 Executive Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4212.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D8 Clinical & Protocols",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3510.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D5 Escalations Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2808.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D2 SLA & Trends",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3042.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D3 Response Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3276.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D4 Hospital Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3744.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D6 Spatial Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3978.6805497263249,
+            "y": 352.70892272333123
+          },
+          "nodeIndex": "D7 Shift Operations",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4201.7129656916513,
+            "y": 159.18084694224012
+          },
+          "nodeIndex": "D9 Ghost Demand",
+          "nodeLineageTag": "40ab8fc1-5a74-4719-b42a-088f5a7ba352",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 55.599173134922438,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 325.29679065964825
+          },
+          "nodeIndex": "D1 Executive Measures",
+          "nodeLineageTag": "75b98b19-1ad4-4c9c-b84c-506b63289995",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 74.272515770084226,
+            "y": 321.33051944941815
+          },
+          "nodeIndex": "D2 SLA & Trends",
+          "nodeLineageTag": "06d11164-4d47-4bfd-849e-d80be7f686c0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 196.63676400927233,
+            "y": 333.340634304628
+          },
+          "nodeIndex": "D3 Response Measures",
+          "nodeLineageTag": "60ff2b16-2415-437d-acfb-aeccefdfdeef",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 347.62225268146153,
+            "y": 344.13658836254405
+          },
+          "nodeIndex": "D4 Hospital Measures",
+          "nodeLineageTag": "e100c06a-193d-4e17-9e29-572ca1252207",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 474.36526048764858,
+            "y": 337.83979770289579
+          },
+          "nodeIndex": "D5 Escalations Measures",
+          "nodeLineageTag": "1329da18-7b30-46f4-950e-9dfd3efc05a3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 634.24384440791914,
+            "y": 323.97807817751016
+          },
+          "nodeIndex": "D6 Spatial Measures",
+          "nodeLineageTag": "309fead2-b3a9-4156-9c2e-8ed5e15cf3a8",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 906.47654280356221,
+            "y": 313.37605520646815
+          },
+          "nodeIndex": "D8 Clinical & Protocols",
+          "nodeLineageTag": "37872669-4787-488f-a7c8-4732361295a2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1113.2961107960386,
+            "y": 306.91567802557518
+          },
+          "nodeIndex": "D9 Ghost Demand",
+          "nodeLineageTag": "40ab8fc1-5a74-4719-b42a-088f5a7ba352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 775.22865321649851,
+            "y": 313.47891477924225
+          },
+          "nodeIndex": "D7 Shift Operations",
+          "nodeLineageTag": "c79a2562-5707-4706-b8c2-940d372cef23",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Measures",
+      "zoomValue": 63.287087723234372,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Measures",
+  "defaultDiagram": "All tables"
+}

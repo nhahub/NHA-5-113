@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "adc52b4a5f513cec52aa",
+  "position": {
+    "x": 615.28472313129987,
+    "y": 359.51930881005364,
+    "z": 2000,
+    "height": 309.45202251603615,
+    "width": 313.07134441680847,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D4 Hospital Measures"
+                    }
+                  },
+                  "Property": "% Transported"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Transported",
+              "nativeQueryRef": "% Transported",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,115 @@
+table 'D2 SLA & Trends'
+	lineageTag: 06d11164-4d47-4bfd-849e-d80be7f686c0
+
+	measure '% Met_8Min_SLA' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Met_8Min_SLA] = 1,
+			        'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			    ),
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 8acba23a-d52f-4cf5-9496-254f7d91993b
+
+	measure '% Held Calls' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Held_Indicator] = TRUE()
+			    ),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		lineageTag: 8492249c-27e6-4e26-9c4e-f0d307bf9602
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Met_8Min_SLA (High Severity)' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3},
+			        'gold FactEMSIncident'[Met_8Min_SLA] = 1
+			    ),
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3},
+			        'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: dcab6739-c7f3-4480-9787-15b8b629df6e
+
+	measure '% Held Calls (High-Sev Non-Transfer)' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Held_Indicator] = TRUE(),
+			        'gold FactEMSIncident'[Transfer_Indicator] = FALSE(),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3}
+			    ),
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Transfer_Indicator] = FALSE(),
+			        'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3}
+			    ),
+			    0
+			)
+		lineageTag: 0cd96c73-e4ca-4906-9676-bdb9b2046038
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '90th Percentile Response Time' =
+			
+			CALCULATE(
+			    PERCENTILEX.INC(
+			        'gold FactEMSIncident',
+			        'gold FactEMSIncident'[Incident_Response_Seconds],
+			        0.90
+			    ),
+			    'gold FactEMSIncident'[Valid_Incident_Response] = TRUE()
+			)
+		lineageTag: b24cee4c-7b94-4632-8f03-016e81682d2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Dispatch Time (Sec)' =
+			
+			CALCULATE(
+			    AVERAGE('gold FactEMSIncident'[Dispatch_Response_Seconds]),
+			    'gold FactEMSIncident'[Valid_Dispatch_Response] = TRUE(),
+			    'gold FactEMSIncident'[Dispatch_Response_Seconds] >= 0
+			)
+		lineageTag: 22b9db68-2547-4477-914c-72e41f68d28d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 82378798-8fe3-4f03-bba0-9c5a030c2d5a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D2 SLA & Trends' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = d63d47c128954bd7b65fe3b5471ef98e
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

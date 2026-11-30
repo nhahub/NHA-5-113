@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c122495f418e9891e478",
+  "position": {
+    "x": 1631.1077366147401,
+    "y": 354.69354627569049,
+    "z": 10000,
+    "height": 304.02303966487756,
+    "width": 263.00405812279092,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold FactEMSIncident"
+                    }
+                  },
+                  "Property": "Valid_Incident_Response"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Valid_Incident_Response",
+              "nativeQueryRef": "Valid_Incident_Response"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

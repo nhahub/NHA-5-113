@@ -1,0 +1,128 @@
+table 'gold vw_ems_demand_trends'
+	lineageTag: b7a05aea-2861-48c2-8399-e343e33cde14
+
+	column Full_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b2d76ee2-5cfe-4cf0-a387-dc01be7c90bc
+		summarizeBy: none
+		sourceColumn: Full_Date
+
+		variation Variation
+			isDefault
+			relationship: 76093dc1-af5b-43fa-8076-8c7514147111
+			defaultHierarchy: LocalDateTable_c393928e-945d-4594-8735-47405d8a3fdf.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Incident_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e2ca3b4d-2aa7-4424-a510-2049bfda984a
+		summarizeBy: sum
+		sourceColumn: Incident_Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Month_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: 801ed749-c430-481b-ba7d-d2b12fedaf10
+		summarizeBy: sum
+		sourceColumn: Incident_Month_Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Month
+		dataType: string
+		lineageTag: 15ac896a-6123-47e7-8b9b-e7601fd21312
+		summarizeBy: none
+		sourceColumn: Incident_Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Quarter
+		dataType: string
+		lineageTag: 2c347cff-62bb-47dc-83ba-22f85b863349
+		summarizeBy: none
+		sourceColumn: Incident_Quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Of_Week
+		dataType: string
+		lineageTag: 3852ec70-feab-4722-a113-9f5473615c06
+		summarizeBy: none
+		sourceColumn: Day_Of_Week
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a5511c8e-a248-4adb-a1ef-aed753755d50
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incident_Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: a94c545e-3716-4e56-826a-56e1d5305e38
+		summarizeBy: sum
+		sourceColumn: Incident_Hour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Peak_Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d0b571f-51cf-4592-ac9d-e3b6a9f960d3
+		summarizeBy: sum
+		sourceColumn: Is_Peak_Hour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fcec885-4d64-4b42-8e57-5903d85e75c2
+		summarizeBy: sum
+		sourceColumn: Total_Incidents
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_ems_demand_trends' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_demand_trends = Source{[Schema="gold",Item="vw_ems_demand_trends"]}[Data]
+				in
+				    gold_vw_ems_demand_trends
+
+	changedProperty = IsHidden
+

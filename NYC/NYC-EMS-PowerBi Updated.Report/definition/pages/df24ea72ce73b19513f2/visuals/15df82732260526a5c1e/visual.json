@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "15df82732260526a5c1e",
+  "position": {
+    "x": 1894.111794737531,
+    "y": 354.69354627569049,
+    "z": 8000,
+    "height": 304.02303966487756,
+    "width": 304.02303966487756,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimTime"
+                    }
+                  },
+                  "Property": "EMS_Tour"
+                }
+              },
+              "queryRef": "gold DimTime.EMS_Tour",
+              "nativeQueryRef": "EMS_Tour"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

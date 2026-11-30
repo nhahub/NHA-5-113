@@ -1,0 +1,235 @@
+table 'gold DimLocation'
+	lineageTag: 87bb6c82-b07a-4da3-9c78-cb3674919e5b
+
+	column Location_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: fe1b3d41-38f8-48fc-9564-05df338094b0
+		summarizeBy: none
+		sourceColumn: Location_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		lineageTag: 163b11d4-281d-4a96-b823-ddf0abfee8ae
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dispatch_Area
+		dataType: string
+		lineageTag: 51b79fb2-4788-4782-be0d-dc5282709e41
+		summarizeBy: none
+		sourceColumn: Dispatch_Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP_Code
+		dataType: string
+		lineageTag: 4ae61d35-aff5-4fc6-a9e6-157e202a9633
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: ZIP_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Police_Precinct
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cb2f9eb-2a80-4f3b-8d7a-1e29ffe33c01
+		summarizeBy: none
+		sourceColumn: Police_Precinct
+
+		annotation SummarizationSetBy = Automatic
+
+	column City_Council_District
+		dataType: int64
+		formatString: 0
+		lineageTag: 7841329b-62b0-4693-abaa-eb999bd087e8
+		summarizeBy: none
+		sourceColumn: City_Council_District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Community_District
+		dataType: int64
+		formatString: 0
+		lineageTag: 16d4e2ab-d0f1-4dc4-9484-18eed4a3c367
+		summarizeBy: none
+		sourceColumn: Community_District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Community_School_District
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c42e591-91b9-44de-b47a-3d5824bc83a8
+		summarizeBy: none
+		sourceColumn: Community_School_District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Congressional_District
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ebc6e79-8f76-42cf-a5c4-e960def9a1e8
+		summarizeBy: none
+		sourceColumn: Congressional_District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Neighborhood =
+			
+			SWITCH(
+			    'gold DimLocation'[ZIP_Code],
+			    "10001","Chelsea / Hudson Yards","10002","Lower East Side","10003","East Village","10004","Financial District",
+			    "10005","Financial District","10006","World Trade Center","10007","Tribeca / Civic Center","10009","East Village / Stuy Town",
+			    "10010","Flatiron / Gramercy","10011","Chelsea / West Village","10012","SoHo / Greenwich Village","10013","Tribeca / Chinatown",
+			    "10014","West Village","10016","Murray Hill / Kips Bay","10017","Midtown East","10018","Garment District",
+			    "10019","Midtown West / Hell's Kitchen","10021","Upper East Side","10022","Midtown East","10023","Upper West Side",
+			    "10024","Upper West Side","10025","Upper West Side / Manhattan Valley","10026","South Harlem","10027","West Harlem / Morningside",
+			    "10028","Upper East Side (Yorkville)","10029","East Harlem","10030","Central Harlem","10031","Hamilton Heights",
+			    "10032","Washington Heights South","10033","Washington Heights North","10034","Inwood","10035","East Harlem",
+			    "10036","Times Square / Theater District","10037","Central Harlem North","10038","Seaport / Civic Center","10039","Central Harlem",
+			    "10040","Fort George / Washington Heights","10044","Roosevelt Island","10065","Upper East Side","10075","Upper East Side",
+			    "10128","Carnegie Hill","10280","Battery Park City","10301","St. George","10302","Port Richmond",
+			    "10303","Mariners Harbor","10304","Stapleton","10305","Rosebank / South Beach","10306","New Dorp / Midland Beach",
+			    "10307","Tottenville","10308","Great Kills","10309","Charleston / Woodrow","10310","West New Brighton",
+			    "10312","Eltingville / Annadale","10314","New Springville / Willowbrook","10451","Melrose / Yankee Stadium","10452","Highbridge",
+			    "10453","Morris Heights","10454","Mott Haven","10455","Longwood","10456","Morrisania",
+			    "10457","Tremont","10458","Fordham / Belmont","10459","Hunts Point / Longwood","10460","West Farms / East Tremont",
+			    "10461","Westchester Square / Pelham Bay","10462","Parkchester","10463","Kingsbridge / Marble Hill","10464","City Island",
+			    "10465","Throggs Neck","10466","Wakefield","10467","Norwood / Williamsbridge","10468","Kingsbridge Heights / Bedford Park",
+			    "10469","Eastchester / Baychester","10470","Woodlawn","10471","Riverdale","10472","Soundview",
+			    "10473","Clason Point / Castle Hill","10474","Hunts Point","10475","Co-op City","11101","Long Island City",
+			    "11102","Astoria","11103","Astoria East","11104","Sunnyside","11105","Ditmars / Steinway",
+			    "11106","Astoria / Ravenswood","11201","Downtown Brooklyn / Brooklyn Heights","11203","East Flatbush","11204","Bensonhurst",
+			    "11205","Fort Greene / Clinton Hill","11206","Williamsburg / Bushwick","11207","East New York","11208","East New York / New Lots",
+			    "11209","Bay Ridge","11210","Flatbush / Midwood","11211","Williamsburg","11212","Brownsville",
+			    "11213","Crown Heights South","11214","Bensonhurst / Bath Beach","11215","Park Slope / Gowanus","11216","Bedford-Stuyvesant",
+			    "11217","Boerum Hill","11218","Kensington / Windsor Terrace","11219","Borough Park","11220","Sunset Park",
+			    "11221","Bushwick / Bed-Stuy","11222","Greenpoint","11223","Gravesend","11224","Coney Island",
+			    "11225","Crown Heights / Lefferts Gardens","11226","Flatbush","11228","Dyker Heights","11229","Sheepshead Bay",
+			    "11230","Midwood","11231","Carroll Gardens / Red Hook","11232","Sunset Park Industrial","11233","Ocean Hill / Stuyvesant Heights",
+			    "11234","Marine Park / Canarsie West","11235","Brighton Beach","11236","Canarsie","11237","Bushwick",
+			    "11238","Prospect Heights","11239","Starrett City","11354","Flushing","11355","Flushing / Queensboro Hill",
+			    "11356","College Point","11357","Whitestone","11358","Auburndale / Flushing","11360","Bayside",
+			    "11361","Bayside","11362","Little Neck","11363","Douglaston","11364","Oakland Gardens",
+			    "11365","Fresh Meadows","11366","Fresh Meadows / Hillcrest","11367","Kew Gardens Hills","11368","Corona",
+			    "11369","East Elmhurst","11370","East Elmhurst / Rikers","11372","Jackson Heights","11373","Elmhurst",
+			    "11374","Rego Park","11375","Forest Hills","11377","Woodside","11378","Maspeth",
+			    "11379","Middle Village","11385","Ridgewood / Glendale","11411","Cambria Heights","11412","St. Albans",
+			    "11413","Springfield Gardens","11414","Howard Beach","11415","Kew Gardens","11416","Ozone Park",
+			    "11417","Ozone Park / Woodhaven","11418","Richmond Hill","11419","South Richmond Hill","11420","South Ozone Park",
+			    "11421","Woodhaven","11422","Rosedale","11423","Hollis","11426","Bellerose",
+			    "11427","Queens Village","11428","Queens Village","11429","Queens Village South","11430","JFK Airport",
+			    "11432","Jamaica","11433","South Jamaica","11434","South Jamaica / Rochdale","11435","Briarwood / Jamaica",
+			    "11436","South Ozone Park","11691","Far Rockaway","11692","Arverne","11693","Rockaway Beach / Broad Channel",
+			    "11694","Belle Harbor / Rockaway Park","11697","Breezy Point",
+			    'gold DimLocation'[Borough]
+			)
+		lineageTag: c845773a-748b-4319-8e03-ea96a3b269ec
+		dataCategory: City
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Sq_Km =
+			
+			SWITCH(
+			    'gold DimLocation'[ZIP_Code],
+			    -- Manhattan
+			    "10001", 1.61, "10002", 2.28, "10003", 1.50, "10004", 1.45, "10005", 0.18,
+			    "10006", 0.23, "10007", 0.41, "10009", 1.61, "10010", 1.01, "10011", 1.71,
+			    "10012", 0.85, "10013", 1.42, "10014", 1.50, "10016", 1.40, "10017", 0.83,
+			    "10018", 0.83, "10019", 1.76, "10020", 0.08, "10021", 1.01, "10022", 1.14,
+			    "10023", 1.27, "10024", 2.28, "10025", 1.92, "10026", 0.85, "10027", 2.25,
+			    "10028", 0.83, "10029", 2.12, "10030", 0.73, "10031", 1.68, "10032", 2.41,
+			    "10033", 1.55, "10034", 2.98, "10035", 3.73, "10036", 1.14, "10037", 0.73,
+			    "10038", 0.78, "10039", 0.75, "10040", 1.55, "10044", 0.60, "10065", 0.98,
+			    "10075", 0.47, "10128", 1.22, "10280", 0.31, "10282", 0.23,
+			
+			    -- Staten Island
+			    "10301", 9.40, "10302", 3.21, "10303", 10.83, "10304", 9.25, "10305", 10.90,
+			    "10306", 19.06, "10307", 4.43, "10308", 5.28, "10309", 18.67, "10310", 4.61,
+			    "10312", 22.51, "10314", 35.72,
+			
+			    -- Bronx
+			    "10451", 2.67, "10452", 2.56, "10453", 2.38, "10454", 2.75, "10455", 1.84,
+			    "10456", 2.54, "10457", 2.85, "10458", 3.81, "10459", 2.12, "10460", 3.55,
+			    "10461", 6.35, "10462", 3.78, "10463", 3.70, "10464", 9.19, "10465", 9.97,
+			    "10466", 5.13, "10467", 6.16, "10468", 3.13, "10469", 6.45, "10470", 3.99,
+			    "10471", 7.12, "10472", 2.82, "10473", 5.52, "10474", 4.20, "10475", 4.61,
+			
+			    -- Queens (LIC / Astoria)
+			    "11101", 7.10, "11102", 2.15, "11103", 1.89, "11104", 1.09, "11105", 4.14,
+			    "11106", 2.20,
+			
+			    -- Brooklyn
+			    "11201", 3.83, "11203", 5.72, "11204", 4.09, "11205", 2.95, "11206", 3.78,
+			    "11207", 7.02, "11208", 7.41, "11209", 5.75, "11210", 4.33, "11211", 4.48,
+			    "11212", 3.96, "11213", 2.75, "11214", 3.65, "11215", 5.83, "11216", 2.51,
+			    "11217", 1.99, "11218", 3.73, "11219", 3.86, "11220", 4.61, "11221", 3.57,
+			    "11222", 3.73, "11223", 5.49, "11224", 4.12, "11225", 2.28, "11226", 3.32,
+			    "11228", 3.76, "11229", 5.62, "11230", 4.77, "11231", 3.86, "11232", 5.13,
+			    "11233", 3.68, "11234", 19.30, "11235", 4.07, "11236", 8.91, "11237", 2.62,
+			    "11238", 2.85, "11239", 3.83,
+			
+			    -- Queens (Flushing / Central / South / Rockaways)
+			    "11354", 4.22, "11355", 4.61, "11356", 4.84, "11357", 7.10, "11358", 5.08,
+			    "11360", 4.07, "11361", 4.79, "11362", 4.92, "11363", 2.54, "11364", 6.24,
+			    "11365", 6.16, "11366", 2.62, "11367", 5.67, "11368", 6.89, "11369", 2.90,
+			    "11370", 5.15, "11372", 1.89, "11373", 4.04, "11374", 2.33, "11375", 5.23,
+			    "11377", 3.57, "11378", 6.09, "11379", 5.52, "11385", 7.69, "11411", 3.00,
+			    "11412", 4.45, "11413", 8.08, "11414", 5.88, "11415", 1.61, "11416", 2.25,
+			    "11417", 3.03, "11418", 4.09, "11419", 3.00, "11420", 5.39, "11421", 3.39,
+			    "11422", 5.31, "11423", 4.25, "11426", 3.57, "11427", 4.09, "11428", 2.20,
+			    "11429", 3.47, "11430", 19.79, "11432", 5.65, "11433", 4.25, "11434", 8.37,
+			    "11435", 4.04, "11436", 2.12, "11691", 7.41, "11692", 2.77, "11693", 7.56,
+			    "11694", 3.63, "11697", 5.80,
+			    BLANK()
+			)
+		lineageTag: f667bca3-d046-40de-abc0-a22e77e1aabb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Call_Density_Tier = ```
+			
+			VAR CurrentZip = 'gold DimLocation'[ZIP_Code]
+			VAR ZipIncidents = 
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        REMOVEFILTERS('gold DimLocation'),
+			        'gold DimLocation'[ZIP_Code] = CurrentZip
+			    )
+			VAR Density = DIVIDE(ZipIncidents, 'gold DimLocation'[Area_Sq_Km], 0)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK('gold DimLocation'[Area_Sq_Km]) || 'gold DimLocation'[Area_Sq_Km] <= 0, "Unknown",
+			    Density < 1000, "<1k / km²",
+			    Density < 3000, "1k–3k / km²",
+			    Density < 6000, "3k–6k / km²",
+			    "6k+ / km²"
+			)
+			```
+		lineageTag: 981270b6-7b10-4004-8c9d-5aa26a15e8ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimLocation' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_DimLocation = Source{[Schema="gold",Item="DimLocation"]}[Data]
+				in
+				    gold_DimLocation
+

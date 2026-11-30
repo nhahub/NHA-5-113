@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a1291800aeafeaf1d300",
+  "position": {
+    "x": 0,
+    "y": 373.2431028995461,
+    "z": 0,
+    "height": 345.79875709810887,
+    "width": 282.67676175480329,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D5 Escalations Measures"
+                    }
+                  },
+                  "Property": "% Escalated (Worsened)"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.% Escalated (Worsened)",
+              "nativeQueryRef": "% Escalated (Worsened)",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1bbee111843b277fe4d6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D5 Escalations Measures"
+              }
+            },
+            "Property": "% Escalated (Worsened)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

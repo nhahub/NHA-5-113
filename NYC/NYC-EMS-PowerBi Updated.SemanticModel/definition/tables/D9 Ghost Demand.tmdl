@@ -1,0 +1,107 @@
+table 'D9 Ghost Demand'
+	lineageTag: 40ab8fc1-5a74-4719-b42a-088f5a7ba352
+
+	measure '% Non-Transport Incidents' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold FactEMSIncident'[Is_Transported] = 0),
+			    COUNTROWS('gold FactEMSIncident'),
+			    0
+			)
+		formatString: 0
+		lineageTag: 7a21e864-8434-4b9d-be3b-6d1d1865d764
+
+	measure 'Non-Transport Ambulance Hours' =
+			
+			CALCULATE(
+			    [Total Ambulance Hours],
+			    'gold FactEMSIncident'[Is_Transported] = 0
+			)
+		formatString: 0
+		lineageTag: 141fb035-167b-4cd0-8774-40223e0ca612
+
+	measure 'Non-Transport Calls per Sq Km' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS('gold FactEMSIncident'), 'gold FactEMSIncident'[Is_Transported] = FALSE()),
+			    [Total Covered Area (Sq Km)],
+			    0
+			)
+		formatString: 0
+		lineageTag: 23a1cb42-a480-4a6d-a6a1-5cb06c8d4e76
+
+	measure 'Top Non-Transport Disposition Description' =
+			
+			MAXX(
+			    TOPN(
+			        1,
+			        VALUES('gold DimDisposition'[Disposition_Description]),
+			        CALCULATE(
+			            COUNTROWS('gold FactEMSIncident'),
+			            'gold FactEMSIncident'[Is_Transported] = 0
+			        ),
+			        DESC
+			    ),
+			    'gold DimDisposition'[Disposition_Description]
+			)
+		lineageTag: 036df132-fd09-411b-814c-480526a6bdd5
+
+	measure 'EDP / Non-Transport Calls per Sq Km' = ```
+			
+			VAR NonTransportCalls = 
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Is_Transported] = 0
+			    )
+			VAR TransportedEDPCalls = 
+			    CALCULATE(
+			        COUNTROWS('gold FactEMSIncident'),
+			        'gold FactEMSIncident'[Is_Transported] = 1,
+			        CONTAINSSTRING('gold DimCallType'[Final_Call_Type_Description], "EDP") ||
+			        CONTAINSSTRING('gold DimCallType'[Final_Call_Type_Description], "Psych") ||
+			        CONTAINSSTRING('gold DimCallType'[Final_Call_Type_Description], "Behavioral")
+			    )
+			RETURN
+			DIVIDE(NonTransportCalls + TransportedEDPCalls, [Total Covered Area (Sq Km)], 0)
+			```
+		lineageTag: 4da4a84b-7bfa-484b-9196-eeffef7dbe00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TELC Volume' =
+			
+			CALCULATE(
+			    COUNTROWS('gold FactEMSIncident'),
+			    CONTAINSSTRING('gold DimDisposition'[Disposition_Description], "TELC") ||
+			    CONTAINSSTRING('gold DimDisposition'[Disposition_Description], "Telemedicine")
+			)
+		formatString: 0
+		lineageTag: 339c1ec7-9495-4fda-a246-8643126ec413
+
+	measure 'Transfer Volume' =
+			
+			CALCULATE(
+			    COUNTROWS('gold FactEMSIncident'),
+			    'gold FactEMSIncident'[Transfer_Indicator] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 5addf59a-6e54-4924-a262-cc26cf42d6e0
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 7c21eb9f-d743-4806-873b-7031f06ac779
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D9 Ghost Demand' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 54130cd0b95646c7b91ce97949e1664a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

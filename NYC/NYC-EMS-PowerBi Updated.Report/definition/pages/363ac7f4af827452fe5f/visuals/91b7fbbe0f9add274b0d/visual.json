@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "91b7fbbe0f9add274b0d",
+  "position": {
+    "x": 287.13287079460662,
+    "y": 226.81083911506741,
+    "z": 0,
+    "height": 308.84880219924071,
+    "width": 294.37151459615131,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D9 Ghost Demand"
+                    }
+                  },
+                  "Property": "Non-Transport Ambulance Hours"
+                }
+              },
+              "queryRef": "gold FactEMSIncident.Non-Transport Ambulance Hours",
+              "nativeQueryRef": "Non-Transport Ambulance Hours",
+              "format": "#,0.00"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D9 Ghost Demand"
+                  }
+                },
+                "Property": "Non-Transport Ambulance Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,56 @@
+table 'D8 Clinical & Protocols'
+	lineageTag: 37872669-4787-488f-a7c8-4732361295a2
+
+	measure 'Top Clinical Call Type' =
+			
+			MAXX(
+			    TOPN(
+			        1,
+			        VALUES('gold DimCallType'[Final_Call_Type_Description]),
+			        [Total Incidents],
+			        DESC
+			    ),
+			    'gold DimCallType'[Final_Call_Type_Description]
+			)
+		lineageTag: 501109b2-943f-4395-b3d7-e5f59da04f5e
+
+	measure 'Median On-Scene Time (Trauma)' =
+			
+			CALCULATE(
+			    MEDIAN('gold FactEMSIncident'[On_Scene_Time_Seconds]),
+			    'gold DimCallType'[Final_Call_Type_Description] IN {"Major Trauma", "Shooting", "Stabbing"},
+			    'gold FactEMSIncident'[On_Scene_Time_Seconds] >= 0
+			)
+		lineageTag: 98072f42-96e7-4a7a-8520-9f78c793c205
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median On-Scene Time (Cardiac Arrest)' =
+			
+			CALCULATE(
+			    MEDIAN('gold FactEMSIncident'[On_Scene_Time_Seconds]),
+			    'gold DimCallType'[Final_Call_Type_Description] = "Cardiac Arrest",
+			    'gold FactEMSIncident'[On_Scene_Time_Seconds] >= 0
+			)
+		lineageTag: 4cb827e3-3730-492f-8139-85a1c61b70bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: ff239c67-3813-41bf-adeb-b609311efa31
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'D8 Clinical & Protocols' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4beddf17a18b43478365f13de686a1e5
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

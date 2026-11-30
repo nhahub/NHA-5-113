@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5da33534d8373be0641b",
+  "position": {
+    "x": 1076.1450451629794,
+    "y": 1119.5769079722477,
+    "z": 8000,
+    "height": 320.91320853514856,
+    "width": 417.42845922241128,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold vw_ems_overall_kpis"
+                        }
+                      },
+                      "Property": "Weekend_Incident_Share_Pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold vw_ems_overall_kpis.Weekend_Incident_Share_Pct)",
+              "nativeQueryRef": "Sum of Weekend_Incident_Share_Pct"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

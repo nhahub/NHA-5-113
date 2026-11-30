@@ -1,0 +1,67 @@
+table 'gold DimSeverity'
+	lineageTag: bd2c38dd-9bbe-4294-b62b-b9df0ecc51c9
+
+	column Severity_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: c86a5637-ea8f-419c-b5d9-d5ad1f072687
+		summarizeBy: none
+		sourceColumn: Severity_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initial_Severity_Level
+		dataType: int64
+		formatString: 0
+		lineageTag: 4766c7f4-5b2e-406a-9ff0-83054a9b49d5
+		summarizeBy: none
+		sourceColumn: Initial_Severity_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Final_Severity_Level
+		dataType: int64
+		formatString: 0
+		lineageTag: a99628cf-8ac5-41e4-9293-a1677ceacec3
+		summarizeBy: none
+		sourceColumn: Final_Severity_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity_Tier =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold DimSeverity'[Final_Severity_Level] IN {1, 2, 3}, "High (Life-Threatening)",
+			    'gold DimSeverity'[Final_Severity_Level] IN {4, 5},    "Medium (Urgent)",
+			    'gold DimSeverity'[Final_Severity_Level] IN {6, 7, 8}, "Low (Non-Urgent)",
+			    "Unknown"
+			)
+		lineageTag: c90a6e66-2f8e-4611-adca-468cb5e31295
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity_Shift =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold DimSeverity'[Initial_Severity_Level] = -1 || 'gold DimSeverity'[Final_Severity_Level] = -1, "Unknown",
+			    'gold DimSeverity'[Final_Severity_Level] < 'gold DimSeverity'[Initial_Severity_Level], "Escalated (Worsened)",
+			    'gold DimSeverity'[Final_Severity_Level] > 'gold DimSeverity'[Initial_Severity_Level], "De-escalated (Improved)",
+			    "Unchanged"
+			)
+		lineageTag: ec8f0a23-0d4c-4762-aad2-92ff947ea049
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimSeverity' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_DimSeverity = Source{[Schema="gold",Item="DimSeverity"]}[Data]
+				in
+				    gold_DimSeverity
+

@@ -1,0 +1,99 @@
+table 'gold vw_ems_overall_kpis'
+	lineageTag: 3d486f29-daa4-4294-8d55-aa5f137290c8
+
+	column Total_Incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: d59938f2-2f32-423c-9bf4-01fd220ec9fe
+		summarizeBy: sum
+		sourceColumn: Total_Incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Incident_Responses
+		dataType: int64
+		formatString: 0
+		lineageTag: 891656e2-1cae-4fb5-96c5-51e871abb93e
+		summarizeBy: sum
+		sourceColumn: Valid_Incident_Responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valid_Response_Rate_Pct
+		dataType: double
+		lineageTag: a95bed1b-2663-4407-ab0c-5a8c3414e3b9
+		summarizeBy: sum
+		sourceColumn: Valid_Response_Rate_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Average_Response_Minutes
+		dataType: double
+		lineageTag: 8fc1c853-630a-49bd-90bc-fb30d97665b9
+		summarizeBy: sum
+		sourceColumn: Average_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Median_Response_Minutes
+		dataType: double
+		lineageTag: 8d26e917-b5aa-431c-855a-cf5029e6dd1f
+		summarizeBy: sum
+		sourceColumn: Median_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P90_Response_Minutes
+		dataType: double
+		lineageTag: dc978239-1b11-4bee-990e-20a95a5438ba
+		summarizeBy: sum
+		sourceColumn: P90_Response_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Peak_Demand_Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a2b1dd9-3e6d-4900-8e37-d5e08bea8d8a
+		summarizeBy: sum
+		sourceColumn: Peak_Demand_Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend_Incident_Share_Pct
+		dataType: double
+		lineageTag: d952c0e5-8996-48ed-9b66-524ff284a982
+		summarizeBy: sum
+		sourceColumn: Weekend_Incident_Share_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Response_Threshold_Rate_Pct
+		dataType: double
+		lineageTag: eff4ff60-7b30-47fb-bc9e-147dbb9c75db
+		summarizeBy: sum
+		sourceColumn: Response_Threshold_Rate_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_ems_overall_kpis' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_vw_ems_overall_kpis = Source{[Schema="gold",Item="vw_ems_overall_kpis"]}[Data]
+				in
+				    gold_vw_ems_overall_kpis
+

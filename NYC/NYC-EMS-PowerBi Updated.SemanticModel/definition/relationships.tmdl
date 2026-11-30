@@ -1,0 +1,81 @@
+relationship a58765db-3d77-47cc-ba35-84841d34eea6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.Incident_DateTime
+	toColumn: LocalDateTable_aeb7f154-8a8e-4434-8d9e-a7f93528c992.Date
+
+relationship 5d050f6a-2840-44a8-907c-29934bc3e5e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.First_Assignment_DateTime
+	toColumn: LocalDateTable_34f3cd9d-b986-4a45-88f7-b0d7c0d2a1c2.Date
+
+relationship 520641ed-6a85-4e50-b984-2146f7dd6d2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.First_Activation_DateTime
+	toColumn: LocalDateTable_fca428a4-92a4-432b-9fc4-12007e71158c.Date
+
+relationship d3cb296d-fd2a-4e71-b642-8a8d70be23a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.First_On_Scene_DateTime
+	toColumn: LocalDateTable_c2081616-0d54-4f17-8e7f-0b11c9b1056b.Date
+
+relationship f5daa9f4-ed38-45f4-ab14-5928a760fba9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.First_To_Hosp_DateTime
+	toColumn: LocalDateTable_f4424585-1356-40f2-9c10-e32291ecca99.Date
+
+relationship 1aadc14c-8661-4e27-9152-66b503934899
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.First_Hosp_Arrival_DateTime
+	toColumn: LocalDateTable_1bb5e623-0e57-4003-92dc-2b102fcd6f21.Date
+
+relationship 7f4c9aef-9261-4f04-8f60-665b2f125ed0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold FactEMSIncident'.Incident_Close_DateTime
+	toColumn: LocalDateTable_5c4a5f1f-7409-4a2d-8581-bc0c84f050de.Date
+
+relationship f363823a-e38d-4c0d-a324-80d091abb844
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold DimDate'.Full_Date
+	toColumn: LocalDateTable_b7a0fc3c-63b2-4008-a67a-85c5c03b70f8.Date
+
+relationship 76093dc1-af5b-43fa-8076-8c7514147111
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_ems_demand_trends'.Full_Date
+	toColumn: LocalDateTable_c393928e-945d-4594-8735-47405d8a3fdf.Date
+
+relationship 3f352b35-6b24-4b8f-b2d2-97dbd156e4dd
+	fromColumn: 'gold FactEMSIncident'.CallType_Key
+	toColumn: 'gold DimCallType'.CallType_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship c1b8ea65-7bf6-410c-8526-9791cf9fd342
+	fromColumn: 'gold FactEMSIncident'.Date_Key
+	toColumn: 'gold DimDate'.Date_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 42937f21-6394-481a-b94e-52f15d449f02
+	fromColumn: 'gold FactEMSIncident'.Disposition_Key
+	toColumn: 'gold DimDisposition'.Disposition_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f28b2b86-8f94-49d9-b7b1-99c69d89cb65
+	fromColumn: 'gold FactEMSIncident'.Location_Key
+	toColumn: 'gold DimLocation'.Location_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 98565e6c-9a5c-43c7-8523-844b4d1af0a2
+	fromColumn: 'gold FactEMSIncident'.Severity_Key
+	toColumn: 'gold DimSeverity'.Severity_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d57bc321-fb37-41a3-acdf-e36400fc3674
+	fromColumn: 'gold FactEMSIncident'.Time_Key
+	toColumn: 'gold DimTime'.Time_Key
+
+	annotation PBI_IsFromSource = FS
+

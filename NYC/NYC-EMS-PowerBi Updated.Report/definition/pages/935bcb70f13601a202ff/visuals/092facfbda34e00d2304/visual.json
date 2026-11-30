@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "092facfbda34e00d2304",
+  "position": {
+    "x": 687.671161146747,
+    "y": 854.15996858227516,
+    "z": 5000,
+    "height": 265.41693938997247,
+    "width": 388.47388401623249,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold vw_ems_overall_kpis"
+                        }
+                      },
+                      "Property": "Peak_Demand_Hour"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold vw_ems_overall_kpis.Peak_Demand_Hour)",
+              "nativeQueryRef": "Peak_Demand_Hour",
+              "displayName": "Peak_Demand_Hour"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

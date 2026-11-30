@@ -1,0 +1,56 @@
+table 'gold DimDisposition'
+	lineageTag: 9edce476-1a55-40c4-b524-61af1130a062
+
+	column Disposition_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9614a417-554f-4efb-baf0-027da6a530e0
+		summarizeBy: none
+		sourceColumn: Disposition_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disposition_Code
+		dataType: string
+		lineageTag: ee34b972-f571-427f-aa56-6987a8c91aa9
+		summarizeBy: none
+		sourceColumn: Disposition_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disposition_Description =
+			
+			SWITCH(
+			    'gold DimDisposition'[Disposition_Code],
+			    "82",     "Transporting Patient",
+			    "82A",    "Transporting Patient (Alternative Destination)",
+			    "83",     "Patient Pronounced Dead",
+			    "87",     "Cancelled",
+			    "90",     "Unfounded",
+			    "91",     "Condition Corrected",
+			    "92",     "Treated Not Transported",
+			    "93",     "Refused Medical Aid",
+			    "94",     "Treated and Transported",
+			    "95",     "Triaged at Scene / No Transport",
+			    "96",     "Patient Gone on Arrival",
+			    "CANCEL", "Cancelled",
+			    "NOTSNT", "Not Sent / No Unit Dispatched",
+			    "TELC",   "Telephone Consultation / Telemedicine",
+			    "ZZZZZZ", "Unknown / Unspecified",
+			    "Other / Unknown"
+			)
+		lineageTag: a373f64d-ca47-48db-9cc1-95513304c604
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimDisposition' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NYC_EMS_DW"),
+				    gold_DimDisposition = Source{[Schema="gold",Item="DimDisposition"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_DimDisposition,{"Disposition_Description"})
+				in
+				    #"Removed Columns"
+

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a91498d157ff87d25756",
+  "position": {
+    "x": 837.052546943835,
+    "y": 227.78807015192885,
+    "z": 9000,
+    "height": 307.37667297609676,
+    "width": 329.33214961724656,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimSeverity"
+                    }
+                  },
+                  "Property": "Severity_Tier"
+                }
+              },
+              "queryRef": "gold DimSeverity.Severity_Tier",
+              "nativeQueryRef": "Severity_Tier",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6d41f9452588bd71d16b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold DimSeverity"
+              }
+            },
+            "Property": "Severity_Tier"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
