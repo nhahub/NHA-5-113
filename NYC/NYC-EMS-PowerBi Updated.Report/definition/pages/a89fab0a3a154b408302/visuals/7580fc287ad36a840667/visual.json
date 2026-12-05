@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7580fc287ad36a840667",
   "position": {
-    "x": 926.54640659772213,
-    "y": 359.51930881005364,
+    "x": 1271.5884278046865,
+    "y": 354.69354627569049,
     "z": 3000,
-    "height": 309.45202251603615,
-    "width": 313.07134441680847,
+    "height": 316.08744600078541,
+    "width": 289.54575206178816,
     "tabOrder": 9000
   },
   "visual": {
@@ -33,6 +33,40 @@
           ]
         }
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "31D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

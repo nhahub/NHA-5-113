@@ -83,21 +83,21 @@
             "zoom": {
               "expr": {
                 "Literal": {
-                  "Value": "10.36D"
+                  "Value": "10.05D"
                 }
               }
             },
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "40.742867678149764D"
+                  "Value": "40.70701369055587D"
                 }
               }
             },
             "centerLongitude": {
               "expr": {
                 "Literal": {
-                  "Value": "-73.85844406078735D"
+                  "Value": "-73.95357000000001D"
                 }
               }
             },
@@ -751,58 +751,6 @@
           ]
         },
         "howCreated": "Exclude"
-      },
-      {
-        "name": "7cc46f18ecef5fa36551",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimLocation"
-              }
-            },
-            "Property": "ZIP_Code"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "009572d55749d5216bd6",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Neighborhood"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9ac6a3143c2b8a6d6710",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Dispatch_Area"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "b898cf58cf4d111cf776",
   "position": {
-    "x": 1278.9065143469741,
-    "y": 719.04185999765491,
+    "x": 1278.8270716062311,
+    "y": 834.85691844482255,
     "z": 4000,
-    "height": 721.78629457779869,
-    "width": 1281.6509489271177,
+    "height": 605.63319806257357,
+    "width": 1281.2399528734127,
     "tabOrder": 0
   },
   "visual": {
@@ -279,56 +279,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4b8d5d0042a454373f79",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimSeverity"
-              }
-            },
-            "Property": "Final_Severity_Level"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "acbbd44dcb2e3504bd18",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimSeverity"
-              }
-            },
-            "Property": "Initial_Severity_Level"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e5811cc58c81fd2c16bf",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold FactEMSIncident"
-                  }
-                },
-                "Property": "Incident_Key"
-              }
-            },
-            "Function": 5
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

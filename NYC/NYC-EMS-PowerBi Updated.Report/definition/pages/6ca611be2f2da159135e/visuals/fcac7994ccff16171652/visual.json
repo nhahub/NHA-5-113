@@ -3,7 +3,7 @@
   "name": "fcac7994ccff16171652",
   "position": {
     "x": 0,
-    "y": 719.04185999765491,
+    "y": 719.03861762010729,
     "z": 5000,
     "height": 721.78629457779869,
     "width": 1273.4176451866865,
@@ -78,6 +78,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold DimCallType"
+                  }
+                },
+                "Property": "Call_Type_Transition"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -88,6 +105,19 @@
               "expr": {
                 "Literal": {
                   "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }

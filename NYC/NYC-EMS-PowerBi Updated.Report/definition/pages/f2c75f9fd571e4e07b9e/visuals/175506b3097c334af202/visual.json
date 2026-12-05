@@ -5,12 +5,12 @@
     "x": 1983.3884016232489,
     "y": 395.71252781777719,
     "z": 11000,
-    "height": 221.98507658070426,
+    "height": 229.22372038224898,
     "width": 275.06846445869877,
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "gold DimDate.Is_Weekend",
-              "nativeQueryRef": "Is_Weekend"
+              "nativeQueryRef": "Is_Weekend",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
         }
       ]
     },

@@ -3,14 +3,14 @@
   "name": "6ca5962962abdcba69de",
   "position": {
     "x": 2198.1348344024086,
-    "y": 359.51930881005364,
+    "y": 499.4664223065846,
     "z": 9000,
-    "height": 294.37151459615131,
+    "height": 152.01151983243878,
     "width": 361.93219007723519,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "gold DimSeverity.Severity_Tier",
-              "nativeQueryRef": "Severity_Tier"
+              "nativeQueryRef": "Severity_Tier",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
         }
       ]
     },

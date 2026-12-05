@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "204dcfb519a7e7618d45",
   "position": {
-    "x": 1240.4844302249619,
-    "y": 362.26536457897117,
+    "x": 1561.1341798664746,
+    "y": 364.34507134441679,
     "z": 7000,
-    "height": 307.37667297609676,
-    "width": 425.3873599222768,
+    "height": 308.84880219924071,
+    "width": 323.3260898023301,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -20,30 +20,77 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "gold vw_ems_response_performance"
+                      "Entity": "gold DimLocation"
                     }
                   },
                   "Property": "Borough"
                 }
               },
-              "queryRef": "gold vw_ems_response_performance.Borough",
-              "nativeQueryRef": "Borough"
+              "queryRef": "gold DimLocation.Borough",
+              "nativeQueryRef": "Borough",
+              "active": true
             }
           ]
         }
       }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "27D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "1f3ed468832e269face9",
+        "name": "d7dacdb6055eb56f16df",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "gold vw_ems_response_performance"
+                "Entity": "gold DimLocation"
               }
             },
             "Property": "Borough"
@@ -55,7 +102,7 @@
           "From": [
             {
               "Name": "g",
-              "Entity": "gold vw_ems_response_performance",
+              "Entity": "gold DimLocation",
               "Type": 0
             }
           ],

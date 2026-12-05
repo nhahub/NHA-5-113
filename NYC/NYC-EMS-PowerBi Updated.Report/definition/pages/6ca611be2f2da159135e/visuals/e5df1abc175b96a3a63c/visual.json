@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e5df1abc175b96a3a63c",
   "position": {
-    "x": 1558.8388415216336,
-    "y": 373.2431028995461,
-    "z": 9001,
-    "height": 348.54319167825258,
-    "width": 1001.7186217524583,
-    "tabOrder": 9001
+    "x": 1558.721298599293,
+    "y": 373.99659641314304,
+    "z": 8000,
+    "height": 460.86032203167952,
+    "width": 1001.3457258803508,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -88,38 +88,66 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "5018f3dcc6a3c6257338",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D5 Escalations Measures"
-              }
-            },
-            "Property": "Median Response Time"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0cf5d42978bcda0ab4ed",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimSeverity"
-              }
-            },
-            "Property": "Severity_Shift"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "d136534f14cc1c3a4c78",
         "field": {

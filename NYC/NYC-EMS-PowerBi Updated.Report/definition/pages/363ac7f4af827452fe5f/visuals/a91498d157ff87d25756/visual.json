@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a91498d157ff87d25756",
   "position": {
-    "x": 837.052546943835,
-    "y": 227.78807015192885,
+    "x": 837.10979586906626,
+    "y": 227.088295687885,
     "z": 9000,
-    "height": 307.37667297609676,
-    "width": 329.33214961724656,
+    "height": 307.23710593066795,
+    "width": 327.27430849136368,
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "listSlicer",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -39,26 +39,47 @@
         {
           "properties": {}
         }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "27D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6d41f9452588bd71d16b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimSeverity"
-              }
-            },
-            "Property": "Severity_Tier"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

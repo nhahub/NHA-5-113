@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "15df82732260526a5c1e",
   "position": {
-    "x": 1894.111794737531,
-    "y": 354.69354627569049,
+    "x": 2198.1348344024086,
+    "y": 359.51930881005364,
     "z": 8000,
-    "height": 304.02303966487756,
-    "width": 304.02303966487756,
+    "height": 147.18575729807566,
+    "width": 361.93219007723519,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "gold DimTime.EMS_Tour",
-              "nativeQueryRef": "EMS_Tour"
+              "nativeQueryRef": "EMS_Tour",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
         }
       ]
     },

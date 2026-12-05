@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "1514962a477f92b5be3c",
   "position": {
-    "x": 900.00471265872488,
-    "y": 306.43592093205916,
+    "x": 1346.3877470873151,
+    "y": 299.19727713051446,
     "z": 3000,
-    "height": 306.43592093205916,
-    "width": 313.67456473360386,
+    "height": 308.84880219924071,
+    "width": 318.500327267967,
     "tabOrder": 6000
   },
   "visual": {
@@ -38,29 +38,40 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "74595009105d7481f6d0",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Area_Sq_Km"
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
               }
-            },
-            "Function": 0
+            }
+          },
+          "selector": {
+            "id": "default"
           }
-        },
-        "type": "Advanced"
-      }
-    ]
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

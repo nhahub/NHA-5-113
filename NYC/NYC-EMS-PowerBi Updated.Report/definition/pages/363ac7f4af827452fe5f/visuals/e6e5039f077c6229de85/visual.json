@@ -3,7 +3,7 @@
   "name": "e6e5039f077c6229de85",
   "position": {
     "x": 0,
-    "y": 791.42505563555437,
+    "y": 790.35632322744289,
     "z": 6000,
     "height": 649.06506087184187,
     "width": 1165.4216520486973,
@@ -91,6 +91,34 @@
           }
         ]
       }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },

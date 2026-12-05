@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 2918.0290513979162,
+        "x": 618.71423728769423,
         "y": 0
       },
       "nodes": [
@@ -427,6 +427,6 @@
       "tablesLocked": false
     }
   ],
-  "selectedDiagram": "Measures",
+  "selectedDiagram": "All tables",
   "defaultDiagram": "All tables"
 }

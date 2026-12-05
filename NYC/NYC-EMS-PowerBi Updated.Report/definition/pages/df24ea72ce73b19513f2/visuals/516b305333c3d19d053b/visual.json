@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "516b305333c3d19d053b",
   "position": {
-    "x": 1208.8535148579656,
-    "y": 359.51930881005364,
+    "x": 1773.4677313784525,
+    "y": 354.69354627569049,
     "z": 7000,
-    "height": 299.19727713051446,
-    "width": 422.25422175677443,
+    "height": 144.77287603089408,
+    "width": 424.667103023956,
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "gold DimLocation.Borough",
-              "nativeQueryRef": "Borough"
+              "nativeQueryRef": "Borough",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "21D"
+                }
+              }
+            }
+          }
         }
       ]
     },

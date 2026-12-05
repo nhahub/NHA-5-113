@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2b8f418c843cf943a59d",
   "position": {
-    "x": 1213.6792773923287,
-    "y": 306.43592093205916,
+    "x": 1664.888074355282,
+    "y": 299.19727713051446,
     "z": 7000,
-    "height": 299.19727713051446,
+    "height": 306.43592093205916,
     "width": 446.38303442859012,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "gold vw_ems_geographic_analysis"
+                      "Entity": "gold DimLocation"
                     }
                   },
                   "Property": "Borough"
                 }
               },
-              "queryRef": "gold vw_ems_geographic_analysis.Borough",
-              "nativeQueryRef": "Borough"
+              "queryRef": "gold DimLocation.Borough",
+              "nativeQueryRef": "Borough",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "29D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -100,6 +140,7 @@
             }
           ]
         },
+        "howCreated": "User",
         "objects": {
           "general": [
             {

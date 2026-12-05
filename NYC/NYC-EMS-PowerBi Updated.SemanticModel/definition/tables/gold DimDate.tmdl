@@ -42,6 +42,8 @@ table 'gold DimDate'
 		summarizeBy: none
 		sourceColumn: Quarter
 
+		changedProperty = DataType
+
 		annotation SummarizationSetBy = User
 
 	column Month_Number
@@ -78,6 +80,9 @@ table 'gold DimDate'
 		lineageTag: 446c21d4-ca9c-4be2-8c79-042fc8d8af01
 		summarizeBy: none
 		sourceColumn: Day_Name
+		sortByColumn: Day_Of_Week_Number
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -87,6 +92,13 @@ table 'gold DimDate'
 		lineageTag: 1621b86b-cce4-42c7-bd94-a8217d625431
 		summarizeBy: none
 		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Of_Week_Number = WEEKDAY('gold DimDate'[Full_Date], 2)
+		formatString: 0
+		lineageTag: fe5e9621-4c75-49be-b497-02ca704901c4
+		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
 

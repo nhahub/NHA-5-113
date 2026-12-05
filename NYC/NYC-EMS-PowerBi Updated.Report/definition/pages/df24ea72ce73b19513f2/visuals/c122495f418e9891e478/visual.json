@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c122495f418e9891e478",
   "position": {
-    "x": 1631.1077366147401,
-    "y": 354.69354627569049,
+    "x": 1773.4677313784525,
+    "y": 506.7050661081293,
     "z": 10000,
-    "height": 304.02303966487756,
-    "width": 263.00405812279092,
+    "height": 144.77287603089408,
+    "width": 422.25422175677443,
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "gold FactEMSIncident.Valid_Incident_Response",
-              "nativeQueryRef": "Valid_Incident_Response"
+              "nativeQueryRef": "Valid_Incident_Response",
+              "active": true
             }
           ]
         }
@@ -37,6 +38,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
+          }
         }
       ]
     },

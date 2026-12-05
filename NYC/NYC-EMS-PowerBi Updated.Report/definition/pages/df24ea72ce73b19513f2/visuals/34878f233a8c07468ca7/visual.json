@@ -6,7 +6,7 @@
     "y": 354.69354627569049,
     "z": 0,
     "height": 304.02303966487756,
-    "width": 304.02303966487756,
+    "width": 608.04607932975512,
     "tabOrder": 0
   },
   "visual": {
@@ -37,6 +37,40 @@
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

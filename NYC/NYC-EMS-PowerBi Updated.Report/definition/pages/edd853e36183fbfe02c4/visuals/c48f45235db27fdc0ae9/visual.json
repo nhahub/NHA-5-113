@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c48f45235db27fdc0ae9",
   "position": {
     "x": 0,
@@ -324,6 +324,39 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ambulance Hours per Sq Km In Each Neighborhood'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -739,105 +772,6 @@
           ]
         },
         "howCreated": "Exclude"
-      },
-      {
-        "name": "e81695e51d07838efdb1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimLocation"
-              }
-            },
-            "Property": "ZIP_Code"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a04bc9f3ecd6b8f1d6d2",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Neighborhood"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9626f34bae65472d9982",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Dispatch_Area"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a6e2fa5daa62479db6d6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D2 SLA & Trends"
-              }
-            },
-            "Property": "% Held Calls"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "289953310c89893c965f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D6 Spatial Measures"
-              }
-            },
-            "Property": "Incidents_per_Sq_Km"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "41441de8208f9c26a5a5",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "gold DimLocation"
-                  }
-                },
-                "Property": "Borough"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

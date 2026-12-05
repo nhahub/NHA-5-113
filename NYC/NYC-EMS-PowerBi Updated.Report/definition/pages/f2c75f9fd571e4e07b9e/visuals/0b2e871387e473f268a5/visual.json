@@ -3,9 +3,9 @@
   "name": "0b2e871387e473f268a5",
   "position": {
     "x": 1175.0731771174237,
-    "y": 402.95117161932188,
+    "y": 395.71252781777719,
     "z": 4000,
-    "height": 226.81083911506741,
+    "height": 234.04948291661211,
     "width": 231.63660164943053,
     "tabOrder": 6000
   },
@@ -33,6 +33,40 @@
           ]
         }
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "31D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "33D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

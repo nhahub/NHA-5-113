@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7d0032586248e93b8560",
   "position": {
-    "x": 1165.4216520486973,
-    "y": 226.81083911506741,
+    "x": 1164.38410436043,
+    "y": 227.088295687885,
     "z": 5000,
-    "height": 564.61421652048693,
-    "width": 1394.6453724309463,
+    "height": 563.26802753955792,
+    "width": 1395.9251117284696,
     "tabOrder": 5000
   },
   "visual": {
@@ -53,21 +53,6 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "gold DimCallType"
-                    }
-                  },
-                  "Property": "Final_Call_Type_Description"
-                }
-              },
-              "queryRef": "gold DimCallType.Final_Call_Type_Description",
-              "nativeQueryRef": "Final_Call_Type_Description",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
                       "Entity": "gold DimLocation"
                     }
                   },
@@ -76,6 +61,21 @@
               },
               "queryRef": "gold DimLocation.Borough",
               "nativeQueryRef": "Borough",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimCallType"
+                    }
+                  },
+                  "Property": "Final_Call_Type_Description"
+                }
+              },
+              "queryRef": "gold DimCallType.Final_Call_Type_Description",
+              "nativeQueryRef": "Final_Call_Type_Description",
               "active": true
             },
             {
@@ -138,26 +138,10 @@
                 }
               }
             ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "gold DimCallType.Final_Call_Type_Description"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "gold DimCallType"
-                    }
-                  },
-                  "Property": "Final_Call_Type_Description"
-                }
-              }
-            ],
-            "isPinned": true
+            "isPinned": true,
+            "AIInformation": {
+              "method": "MaxSplit"
+            }
           },
           {
             "queryRefs": [
@@ -176,14 +160,42 @@
                 }
               }
             ],
-            "isPinned": true
+            "isPinned": true,
+            "AIInformation": {
+              "method": "MaxSplit"
+            }
+          },
+          {
+            "queryRefs": [
+              "gold DimCallType.Final_Call_Type_Description"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimCallType"
+                    }
+                  },
+                  "Property": "Final_Call_Type_Description"
+                }
+              }
+            ],
+            "isPinned": true,
+            "AIInformation": {
+              "method": "MaxSplit"
+            }
           },
           {
             "queryRefs": [
               "gold DimLocation.Neighborhood"
             ],
             "isCollapsed": true,
-            "isPinned": true
+            "isPinned": true,
+            "AIInformation": {
+              "method": "MaxSplit"
+            }
           }
         ],
         "root": {
@@ -202,7 +214,7 @@
                   "identityValues": [
                     {
                       "Literal": {
-                        "Value": "'Injury (Unspecified)'"
+                        "Value": "'BROOKLYN'"
                       }
                     }
                   ],
@@ -212,7 +224,7 @@
                       "identityValues": [
                         {
                           "Literal": {
-                            "Value": "'BROOKLYN'"
+                            "Value": "'Injury (Unspecified)'"
                           }
                         }
                       ],
@@ -233,7 +245,66 @@
             "effectiveBarsPerLevel": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "5L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabels": [
+        {
+          "properties": {
+            "dataLabelFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "categoryLabelFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "levelHeader": [
+        {
+          "properties": {
+            "levelTitleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataBars": [
+        {
+          "properties": {
+            "dataBarWidthPercent": {
+              "expr": {
+                "Literal": {
+                  "Value": "150L"
+                }
+              }
+            },
+            "dataBarScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'levelMaximum'"
                 }
               }
             }
@@ -276,6 +347,264 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimDisposition"
+                          }
+                        },
+                        "Property": "Disposition_Description"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Refused Medical Aid'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimLocation"
+                          }
+                        },
+                        "Property": "Borough"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'BROOKLYN'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimDisposition"
+                          }
+                        },
+                        "Property": "Disposition_Description"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Refused Medical Aid'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimLocation"
+                          }
+                        },
+                        "Property": "Borough"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'BROOKLYN'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimCallType"
+                          }
+                        },
+                        "Property": "Final_Call_Type_Description"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Injury (Unspecified)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimDisposition"
+                          }
+                        },
+                        "Property": "Disposition_Description"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Refused Medical Aid'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimLocation"
+                          }
+                        },
+                        "Property": "Borough"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'BROOKLYN'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimCallType"
+                          }
+                        },
+                        "Property": "Final_Call_Type_Description"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Injury (Unspecified)'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold DimLocation"
+                          }
+                        },
+                        "Property": "Neighborhood"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'East New York'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            }
           }
         }
       ]

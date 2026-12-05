@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9acbdd55079a49dd1dab",
   "position": {
-    "x": 1929.3375098410361,
-    "y": 362.26536457897117,
+    "x": 2210.1992407383163,
+    "y": 361.93219007723519,
     "z": 10000,
-    "height": 307.37667297609676,
-    "width": 288.16563091509073,
+    "height": 154.42440109962035,
+    "width": 349.8677837413274,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "advancedSlicerVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -27,30 +27,59 @@
                 }
               },
               "queryRef": "gold DimSeverity.Severity_Tier",
-              "nativeQueryRef": "Severity_Tier"
+              "nativeQueryRef": "Severity_Tier",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f35096c790cbfefe2ac1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "gold DimSeverity"
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
               }
-            },
-            "Property": "Severity_Tier"
+            }
           }
-        },
-        "type": "Categorical"
-      }
-    ]
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }
