@@ -116,7 +116,21 @@ Run `EMS-Python/01_data_validation.ipynb` (update the path to the Parquet file i
 ### 5. Build the SQL Server warehouse
 
 1. Create an empty database named **`NYC_EMS_DW`**.
-2. Import `ems_incidents_clean.csv` into it as the table **`dbo.ems_incidents_clean`** (for example with the SSMS Import Flat File wizard).
+2. Import `ems_incidents_clean.csv` into it as the table **`dbo.ems_incidents_clean`** with the SSMS **Import Flat File** wizard (right-click the database, then Tasks, then Import Flat File). On the "Modify Columns" step, set the data type of every column exactly as shown below:
+
+![Import Flat File data types](images/sql_import_flat_file_data_types.png)
+
+| Data type | Columns |
+|---|---|
+| `INT` | incident_id, dispatch_response_seconds, incident_response_seconds, incident_travel_seconds |
+| `DATETIME2` | incident_datetime, first_assignment_datetime, first_activation_datetime, first_on_scene_datetime, first_to_hosp_datetime, first_hosp_arrival_datetime, incident_close_datetime |
+| `NVARCHAR(50)` | initial_call_type, final_call_type, incident_disposition_code, borough, incident_dispatch_area, is_transfer |
+| `NVARCHAR(10)` | zipcode |
+| `TINYINT` | initial_severity_level, final_severity_level, police_precinct, city_council_district, community_school_district, congressional_district |
+| `SMALLINT` | community_district |
+| `BIT` | is_valid_dispatch_response, is_valid_incident_response, is_held, is_reopened, is_special_event, is_standby, is_zero_response |
+
+`is_transfer` stays text (`NVARCHAR(50)`) on import; script `04_silver.sql` converts it to a flag. Using these exact types keeps the row counts and later scripts consistent.
 3. Run the scripts in `EMS-SQL/.sql scripts/` in this order:
 
 | Order | Script | What it does |
@@ -129,12 +143,23 @@ Run `EMS-Python/01_data_validation.ipynb` (update the path to the Parquet file i
 | 6 | `06_feature_engineering.sql` | Creates `gold.PeakHour`, `gold.vw_EMS_Incident_Features`, `gold.vw_EMS_Analysis` and `gold.vw_EMS_Valid_Response` |
 | 7 | `07_views.sql` | Creates the six analytical views used by Power BI |
 
-4. After each script, check `audit.DataQualityReport`. Every row-count check should show `PASS` with 4,862,291 rows. `REVIEW` rows are known data-quality findings, not errors (see below).
+4. Scripts 02, 04, 05, 06 and 07 each write their checks to `audit.DataQualityReport` (the table is created by script 01). After running them, run `SELECT * FROM audit.DataQualityReport ORDER BY Check_ID;`. Every row-count check should show `PASS` with 4,862,291 rows. `REVIEW` rows are known data-quality findings, not errors (see below).
 
 ### 6. Open and refresh Power BI
 
 1. Open `NYC/NYC-EMS-PowerBi Updated.pbip` in Power BI Desktop.
 2. The model reads from `localhost\SQLEXPRESS`, database `NYC_EMS_DW`. If your SQL Server instance has a different name, change it in Data source settings.
+   If you build the model from scratch (Get Data, then SQL Server, database `NYC_EMS_DW`), tick only the objects shown below in the Navigator:
+
+   ![Tables and views to import in Power BI](images/powerbi_tables_to_import.png)
+
+   | Import (ticked) | Objects |
+   |---|---|
+   | Fact table | `gold.FactEMSIncident` |
+   | Dimensions (6) | `gold.DimCallType`, `gold.DimDate`, `gold.DimDisposition`, `gold.DimLocation`, `gold.DimSeverity`, `gold.DimTime` |
+   | Analytical views (6) | `gold.vw_ems_call_type_analysis`, `gold.vw_ems_demand_trends`, `gold.vw_ems_geographic_analysis`, `gold.vw_ems_operational_analysis`, `gold.vw_ems_overall_kpis`, `gold.vw_ems_response_performance` |
+
+   Leave these **unticked**, because they are working or checking objects the report does not use: `gold.vw_EMS_Analysis`, `gold.vw_EMS_Incident_Features`, `gold.vw_EMS_Valid_Response`, `gold.PeakHour`, `audit.DataQualityReport`, `bronze.EMS_Incident` and `ems_incidents_clean`.
 3. Sign in if asked, refresh, and check that all 10 pages populate.
 
 **Report pages:** Executive Overview, MAP, SLA & Trends, Response Bottlenecks, Hospital Wall Time, Triage & Escalations, Spatial Efficiency, Shift Operations, Clinical & Protocols, Ghost Demand. Each page answers one business question.
